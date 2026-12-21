@@ -5,8 +5,8 @@
         cursor: image-set(url('../../assets/cursors/arrow.png') 1x, url('../../assets/cursors/arrow@2x.png') 2x) 0 0, auto;
     }
 
-    :is(a, button, .boss-enemy-container),
-    :is(a, button, .boss-enemy-container) * {
+    :is(a, button),
+    :is(a, button) * {
         cursor: url('../../assets/cursors/hand.png') 9 0, pointer;
         cursor: image-set(url('../../assets/cursors/hand.png') 1x, url('../../assets/cursors/hand@2x.png') 2x) 9 0, pointer;
     }
@@ -58,8 +58,8 @@
 }
 
 @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    :is(a, button:enabled, .boss-enemy-container),
-    :is(a, button:enabled, .boss-enemy-container) * {
+    :is(a, button:enabled),
+    :is(a, button:enabled) * {
         cursor: none;
     }
 

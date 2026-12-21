@@ -10,7 +10,6 @@ import Projects from './components/Projects/Projects';
 import Recommendations from './components/Recommendations/Recommendations';
 import Contact from './components/Contact/Contact';
 import CustomCursor from './components/CustomCursor/CustomCursor';
-import KonamiCode from './components/KonamiCode/KonamiCode';
 import Rooftop from './components/Rooftop/Rooftop';
 import AskMe from './components/AskMe/AskMe';
 import { askJacki } from './components/AskMe/chat';
@@ -91,7 +90,6 @@ function App() {
   return (
     <>
       <CustomCursor />
-      <KonamiCode />
       <Rooftop />
       {loading ? (
         <Loader onStart={() => setLoading(false)} />

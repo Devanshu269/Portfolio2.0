@@ -61,16 +61,6 @@ export const AudioProvider = ({ children }) => {
                 osc.start(now);
                 osc.stop(now + 0.3);
                 break;
-            case 'jump':
-                // Classic jump sound: fast rising sweep
-                osc.type = 'square';
-                osc.frequency.setValueAtTime(150, now);
-                osc.frequency.exponentialRampToValueAtTime(600, now + 0.3);
-                gainNode.gain.setValueAtTime(0.1, now);
-                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
-                osc.start(now);
-                osc.stop(now + 0.3);
-                break;
             case 'pipe':
                 // Pipe sound: series of low decreasing bloops
                 osc.type = 'square';

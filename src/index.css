@@ -176,15 +176,3 @@ a.btn:active {
     opacity: 0;
   }
 }
-
-/* ── Konami code ── */
-body.hacker-mode {
-  filter: invert(1) hue-rotate(90deg) contrast(150%) saturate(200%);
-  animation: glitch 0.1s linear infinite;
-}
-
-@keyframes glitch {
-  0% { transform: translate(2px, 2px); }
-  50% { transform: translate(-2px, -2px); }
-  100% { transform: translate(2px, -2px); }
-}
