@@ -66,6 +66,11 @@ npx wrangler deploy --config worker/wrangler.jsonc
 
 If it says you are not logged in, run `npx wrangler login` first. If the AI is down or over its free daily limit, the question box is locked for 5 minutes with a "Jacki is down" message. The suggested questions keep working, because their answers are in [`answers.js`](src/components/AskMe/answers.js), so keep those up to date as well.
 
+Questions Jacki can't answer are saved in a Cloudflare D1 database for 90 days: only the text and the day, never who asked. Read them to see what `facts.js` is missing:
+```bash
+npx wrangler d1 execute portfolio-chat --remote --config worker/wrangler.jsonc --command "SELECT asked_on, question FROM unanswered ORDER BY asked_on DESC"
+```
+
 To run the chat tests:
 ```bash
 node --test worker/*.test.js src/components/AskMe/*.test.js

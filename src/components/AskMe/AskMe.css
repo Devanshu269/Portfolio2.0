@@ -2,7 +2,15 @@
     flex: 1;
     min-width: 0;
     display: flex;
-    gap: 14px;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+}
+
+.ask-note {
+    width: 100%;
+    font-size: 1.15rem;
+    line-height: 1.1;
+    color: var(--muted);
 }
 
 .ask-form input {

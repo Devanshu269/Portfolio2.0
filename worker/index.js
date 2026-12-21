@@ -40,8 +40,20 @@ export const cleanAnswer = (text) => {
     return text.replace(/\*\*|`/g, '').trim();
 };
 
+// Kept for 90 days, as the note under the question box says
+const saveUnanswered = async (db, question) => {
+    try {
+        await db.batch([
+            db.prepare('INSERT INTO unanswered (question) VALUES (?)').bind(question),
+            db.prepare("DELETE FROM unanswered WHERE asked_on < date('now', '-90 days')"),
+        ]);
+    } catch (error) {
+        console.error('Saving failed:', error.message); // the visitor still gets the answer
+    }
+};
+
 export default {
-    async fetch(request, env) {
+    async fetch(request, env, ctx) {
         const origin = request.headers.get('Origin');
         if (!ALLOWED_ORIGINS.includes(origin)) return new Response('Forbidden', { status: 403 });
 
@@ -66,7 +78,9 @@ export default {
                 temperature: 0.2,
                 chat_template_kwargs: { enable_thinking: false },
             });
-            return reply({ answer: cleanAnswer(result.choices?.[0]?.message?.content ?? result.response) });
+            const answer = cleanAnswer(result.choices?.[0]?.message?.content ?? result.response);
+            if (answer === UNKNOWN) ctx.waitUntil(saveUnanswered(env.DB, questions.at(-1)));
+            return reply({ answer });
         } catch (error) {
             console.error('AI failed:', error.message);
             return reply({ error: 'unavailable' }, 503); // the site then uses its built-in answers

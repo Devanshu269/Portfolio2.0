@@ -1,12 +1,28 @@
 {
-  "name": "portfolio-chat",
-  "main": "index.js",
-  "compatibility_date": "2026-12-01",
-  "workers_dev": true,
-  "preview_urls": false,
-  "ai": { "binding": "AI" },
-  // Per visitor, per minute
-  "ratelimits": [
-    { "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }
-  ]
+	"name": "portfolio-chat",
+	"main": "index.js",
+	"compatibility_date": "2026-12-01",
+	"workers_dev": true,
+	"preview_urls": false,
+	"ai": {
+		"binding": "AI"
+	},
+	// Per visitor, per minute
+	"ratelimits": [
+		{
+			"name": "LIMITER",
+			"namespace_id": "1001",
+			"simple": {
+				"limit": 10,
+				"period": 60
+			}
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "portfolio-chat",
+			"database_id": "b28a8e7f-022f-423a-9894-65d604087ad9"
+		}
+	]
 }

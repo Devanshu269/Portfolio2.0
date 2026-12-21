@@ -22,6 +22,7 @@ const AskForm = ({ ask, waiting, down }) => {
                 maxLength={300}
             />
             <button type="submit" className="btn" disabled={waiting || down}>Ask</button>
+            <p className="ask-note">Unanswered questions are kept for 90 days.</p>
         </form>
     );
 };

@@ -172,7 +172,7 @@
 /* Short laptop screens */
 @media (max-height: 780px) and (min-width: 1000px) {
     .hero {
-        --bar: 76px;
+        --bar: 90px;
     }
 
     .hero-header {
@@ -226,7 +226,7 @@
 
 @media (max-width: 999px) {
     .hero {
-        --bar: 128px;
+        --bar: 134px;
     }
 
     .hero > :not(.hero-ask) {

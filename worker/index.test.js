@@ -1,20 +1,35 @@
 // Run with: node --test worker/index.test.js
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
 import worker from './index.js';
 
 const SITE = 'https://devanshu269.github.io';
 const setup = ({ answer = 'He knows React.', allowed = true, fail } = {}) => {
     const calls = [];
+    const sqlite = new DatabaseSync(':memory:');
+    sqlite.exec(readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
     return {
         calls,
+        sqlite,
+        saved: () => sqlite.prepare('SELECT question FROM unanswered').all().map(({ question }) => question),
+        DB: {
+            prepare: (sql) => ({ sql, values: [], bind(...values) { return { ...this, values }; } }),
+            batch: async (statements) => statements.map(({ sql, values }) => sqlite.prepare(sql).run(...values)),
+        },
         LIMITER: { limit: async () => ({ success: allowed }) },
         AI: { run: async (...args) => { calls.push(args); if (fail) throw new Error('daily limit'); return { choices: [{ message: { content: answer } }] }; } },
     };
 };
-const send = (env, body, origin = SITE) => worker.fetch(new Request('https://chat.test', {
-    method: 'POST', headers: { Origin: origin }, body: typeof body === 'string' ? body : JSON.stringify(body),
-}), env);
+const send = async (env, body, origin = SITE) => {
+    const pending = [];
+    const res = await worker.fetch(new Request('https://chat.test', {
+        method: 'POST', headers: { Origin: origin }, body: typeof body === 'string' ? body : JSON.stringify(body),
+    }), env, { waitUntil: (promise) => pending.push(promise) });
+    await Promise.all(pending);
+    return res;
+};
 
 test('answers the newest question', async () => {
     const env = setup();
@@ -42,4 +57,22 @@ test('blocks other sites, bad input and floods before calling the AI', async () 
 test('AI failures and empty answers return 503, so the site can fall back', async () => {
     assert.equal((await send(setup({ fail: true }), { questions: ['hi'] })).status, 503);
     assert.equal((await send(setup({ answer: '' }), { questions: ['hi'] })).status, 503);
+});
+
+test('saves only the newest question, and only when Jacki does not know', async () => {
+    const env = setup({ answer: 'UNKNOWN' });
+    env.sqlite.exec("INSERT INTO unanswered VALUES ('old', date('now', '-91 days')), ('recent', date('now', '-89 days'))");
+    await send(env, { questions: ['Where does he work?', "What's his salary? '); --"] });
+    assert.deepEqual(env.saved(), ['recent', "What's his salary? '); --"]);
+
+    for (const answer of ['He knows React.', 'OFF_TOPIC']) {
+        const other = setup({ answer });
+        await send(other, { questions: ['hi'] });
+        assert.deepEqual(other.saved(), []);
+    }
+});
+
+test('still answers when saving fails', async () => {
+    const res = await send({ ...setup({ answer: 'UNKNOWN' }), DB: undefined }, { questions: ['Salary?'] });
+    assert.equal(res.status, 200);
 });
