@@ -2,7 +2,15 @@
     height: 100dvh;
     display: grid;
     grid-template-columns: 296px minmax(0, 1fr);
-    background: rgba(14, 12, 26, 0.84); /* leaves the city as a faint shape, so words on it stay readable */
+}
+
+/* Dims the city to a faint shape, so words on it stay readable. The rooftop floor keeps its colours. */
+.game-screen::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 var(--ledge);
+    z-index: -1;
+    background: rgba(14, 12, 26, 0.84);
 }
 
 /* ── Side menu ── */

@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import './Recommendations.css';
 
-import avatarAnuja from '../../assets/avatar-anuja.png';
-import avatarParshant from '../../assets/avatar-parshant.png';
-import avatarSabareesh from '../../assets/avatar-sabareesh.png';
-import avatarAmit from '../../assets/avatar-amit.png';
-import avatarSoumendu from '../../assets/avatar-soumendu.png';
-import avatarRishindra from '../../assets/avatar-rishindra.png';
-import avatarSaswata from '../../assets/avatar-saswata.png';
+import avatarAnuja from '../../assets/avatar-anuja.webp';
+import avatarParshant from '../../assets/avatar-parshant.webp';
+import avatarSabareesh from '../../assets/avatar-sabareesh.webp';
+import avatarAmit from '../../assets/avatar-amit.webp';
+import avatarSoumendu from '../../assets/avatar-soumendu.webp';
+import avatarRishindra from '../../assets/avatar-rishindra.webp';
+import avatarSaswata from '../../assets/avatar-saswata.webp';
 
 // `highlight` is a line taken word for word from `content`
 const TESTIMONIALS = [

@@ -87,25 +87,36 @@
     padding: 0 10px;
 }
 
+/* The first two are the main ones */
+.billboard:nth-child(-n + 2) h3 {
+    font-size: 1.15rem;
+    color: var(--primary-alt);
+}
+
+.billboard:nth-child(n + 3) img {
+    height: 110px;
+}
+
+.billboard:nth-child(n + 3) p {
+    font-size: 1.35rem;
+}
+
+/* Two main ones, then three small, then two */
 @media (min-width: 861px) {
-    .billboard:first-child {
-        grid-column: 1 / -1;
-        display: grid;
-        grid-template-columns: 1.25fr 1fr;
-        gap: 22px;
+    .billboards {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 
-    .billboard:first-child img {
-        height: 100%;
-        min-height: 270px;
+    .billboard {
+        grid-column: span 2;
     }
 
-    .billboard:first-child h3 {
-        font-size: 1.4rem;
-        color: var(--primary-alt);
+    .billboard:nth-child(-n + 2),
+    .billboard:nth-child(n + 6) {
+        grid-column: span 3;
     }
 
-    .billboard:first-child p {
-        font-size: 1.65rem;
+    .billboard:nth-child(-n + 2) img {
+        height: 250px;
     }
 }

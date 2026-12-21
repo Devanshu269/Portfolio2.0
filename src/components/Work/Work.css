@@ -138,6 +138,10 @@
     margin-top: auto;
 }
 
+.role-more {
+    display: none;
+}
+
 @media (max-width: 899px) {
     .company {
         padding: 0 14px 16px;
@@ -160,5 +164,16 @@
         right: 0;
         border-left: 0;
         border-top: 4px dashed var(--line);
+    }
+}
+
+@media (max-width: 600px) {
+    .role ul.shortened li:nth-child(n + 4) {
+        display: none;
+    }
+
+    .role-more {
+        display: flex;
+        margin-bottom: 18px;
     }
 }

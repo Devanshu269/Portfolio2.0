@@ -1,5 +1,25 @@
+import { useState } from 'react';
 import { Calendar, MapPin } from 'lucide-react';
 import './Work.css';
+
+// Phones show the first three points of a long list until asked for the rest
+const Achievements = ({ achievements }) => {
+    const [open, setOpen] = useState(false);
+    const isLong = achievements.length > 4;
+
+    return (
+        <>
+            <ul className={isLong && !open ? 'shortened' : undefined}>
+                {achievements.map(text => <li key={text} dangerouslySetInnerHTML={{ __html: text }} />)}
+            </ul>
+            {isLong && (
+                <button type="button" className="btn btn-alt role-more" aria-expanded={open} onClick={() => setOpen(!open)}>
+                    {open ? 'Show less' : `Show ${achievements.length - 3} more`}
+                </button>
+            )}
+        </>
+    );
+};
 
 const Work = () => {
     const experiences = [
@@ -83,9 +103,7 @@ const Work = () => {
                                         {i < roles.length - 1 && <span className="role-promotion">★ Promoted</span>}
                                     </p>
                                 )}
-                                <ul>
-                                    {role.achievements.map(text => <li key={text} dangerouslySetInnerHTML={{ __html: text }} />)}
-                                </ul>
+                                <Achievements achievements={role.achievements} />
                                 <div className="tags">{role.tags.map(tag => <span key={tag} className="tag">{tag}</span>)}</div>
                             </section>
                         ))}

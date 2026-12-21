@@ -12,11 +12,11 @@ const DialogueBox = ({ lines, typingSpeed }) => {
         setTyped(0);
     };
 
-    // Types one letter at a time, then moves on by itself
+    // Types a few letters at a time, then leaves time to read before moving on
     useEffect(() => {
         const timer = isDone
-            ? setTimeout(next, isLast ? 6000 : 3000)
-            : setTimeout(() => setTyped(typed + 1), typingSpeed);
+            ? setTimeout(next, 5000)
+            : setTimeout(() => setTyped(typed + 4), typingSpeed);
         return () => clearTimeout(timer);
     });
 

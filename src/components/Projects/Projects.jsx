@@ -2,13 +2,13 @@ import { Github, ExternalLink } from 'lucide-react';
 import './Projects.css';
 
 // Project Images
-import imgAOT from '../../assets/projects/aot_project_1782574504692.png';
-import imgAmazon from '../../assets/projects/amazon_project_1782574533567.png';
-import imgNote from '../../assets/projects/note_project_1782574581552.png';
-import imgTodo from '../../assets/projects/todo_project_1782574593750.png';
-import imgHtmlMarkDown from '../../assets/projects/HtmlMarkDown.png';
-import imgRockPaperScissorGame from '../../assets/projects/rockPaperScissor.png';
-import imgJobJuggler from '../../assets/projects/jobJuggler.png';
+import imgAOT from '../../assets/projects/aot_project_1782574504692.webp';
+import imgAmazon from '../../assets/projects/amazon_project_1782574533567.webp';
+import imgNote from '../../assets/projects/note_project_1782574581552.webp';
+import imgTodo from '../../assets/projects/todo_project_1782574593750.webp';
+import imgHtmlMarkDown from '../../assets/projects/HtmlMarkDown.webp';
+import imgRockPaperScissorGame from '../../assets/projects/rockPaperScissor.webp';
+import imgJobJuggler from '../../assets/projects/jobJuggler.webp';
 
 const PROJECTS = [
     {
