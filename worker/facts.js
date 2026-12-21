@@ -71,8 +71,8 @@ WHAT TEAMMATES SAY (7 full versions on the Recognition screen)
 - Parshant Sharma, full stack developer, senior colleague, worked with him about 18 months on NodeStar: "His problem-solving skills are top-notch, and he thrives in tackling complex challenges."
 - R D Sabareesh, team lead: "He often operates at a level well above his designation, showcasing leadership and forward-thinking capabilities."
 - Amit Kumar, Senior Software Engineer at Lowe's India: "What truly sets Devanshu apart is his natural leadership ability."
-- Soumendu Das, senior engineer at Lowe's India who mentored him: "What stands out most is his ability to step beyond his defined role, taking on multiple responsibilities and consistently delivering with excellence."
-- Rishindra Mani Katiyar, senior colleague: "he fills the gap between frontend and backend development to ensure user-centric solutions using modern technologies"
+- Soumendu Das, senior software engineer who mentored him at Lowe's India, now at Albertsons Companies India: "What stands out most is his ability to step beyond his defined role, taking on multiple responsibilities and consistently delivering with excellence."
+- Rishindra Mani Katiyar, senior colleague at Lowe's India, now SDE-2 at Albertsons Companies India: "he fills the gap between frontend and backend development to ensure user-centric solutions using modern technologies"
 - Saswata Rakshit, UX designer: "a quick learner who easily grasped complex concepts such as micro-frontend architecture, SSO login architecture, and other business requirements"
 
 HOBBIES (About Me screen)

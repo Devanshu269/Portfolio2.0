@@ -41,14 +41,14 @@ const TESTIMONIALS = [
     },
     {
         name: "Soumendu Das",
-        role: "SSE @ Lowe's India (Senior Colleague)",
+        role: "SSE @ Albertsons Companies India (Senior Colleague)",
         avatar: avatarSoumendu,
         highlight: "his contributions have been invaluable",
         content: "It has been truly rewarding to witness his journey from an ASE to an SE. His unwavering dedication to learning and growth is both inspiring and commendable. Having had the privilege of mentoring him and collaborating on numerous key features for our project, I can confidently say that his contributions have been invaluable. What stands out most is his ability to step beyond his defined role, taking on multiple responsibilities and consistently delivering with excellence."
     },
     {
         name: "Rishindra Mani Katiyar",
-        role: "SDE-2: Tech@Kotak (Senior Colleague)",
+        role: "SDE-2: Tech @ Albertsons Companies India (Senior Colleague)",
         avatar: avatarRishindra,
         highlight: "he fills the gap between frontend and backend development",
         content: "I had the pleasure of working with Devanshu at Lowe's where he truly excelled in full stack development. Devanshu is known for his ability to create user-friendly and responsive user interfaces, with his work on React-based dashboards like the Assortment Dashboard increasing user engagement and operational efficiency. What really makes him a cut above is that he fills the gap between frontend and backend development to ensure user-centric solutions using modern technologies."
