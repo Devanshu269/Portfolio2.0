@@ -19,7 +19,7 @@
     font-size: clamp(2.1rem, 3.3vw, 2.9rem);
     line-height: 1.3;
     color: var(--cream);
-    text-shadow: 5px 5px 0 var(--primary);
+    text-shadow: 5px 5px 0 var(--ink);
 }
 
 .hero-role {
@@ -53,6 +53,8 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 2px 20px;
+    padding: 2px 16px;
+    background: var(--card);
 }
 
 .hero-links > a:not(.btn) {
@@ -205,7 +207,7 @@
 
     .hero-header h1 {
         font-size: clamp(1.7rem, 8.4vw, 2.9rem);
-        text-shadow: 4px 4px 0 var(--primary);
+        text-shadow: 4px 4px 0 var(--ink);
     }
 
     .hero-role {
@@ -250,6 +252,7 @@
 @media (max-width: 600px) {
     .hero-links {
         gap: 2px 16px;
+        padding: 2px 0;
     }
 
     .hero-links > a:not(.btn) {

@@ -75,7 +75,7 @@
     text-align: center;
     text-transform: uppercase;
     color: var(--cream);
-    text-shadow: 3px 3px 0 var(--primary);
+    text-shadow: 3px 3px 0 #000;
     animation: loader-name var(--time) steps(1) both;
 }
 

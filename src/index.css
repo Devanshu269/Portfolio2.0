@@ -7,10 +7,10 @@
 
   --night: #0A1230;
   --ink: #17142A;
-  --muted: #A9A3C4;
+  --muted: #CBC6DE;
   --line: #5B5478;
   --cream: #F6ECC9;
-  --card: rgba(23, 20, 42, 0.92); /* see-through enough to hint at the city, solid enough to read on */
+  --card: rgba(18, 16, 32, 0.97); /* near-black: words never sit on the blue */
 
   /* Height of the rooftop ledge above the bottom of the window */
   --ledge: calc(max(100vh, 56.25vw) * 0.176);

@@ -2,7 +2,7 @@
     height: 100dvh;
     display: grid;
     grid-template-columns: 296px minmax(0, 1fr);
-    background: rgba(10, 18, 48, 0.5); /* dims the rooftop so text on it stays readable */
+    background: rgba(14, 12, 26, 0.84); /* leaves the city as a faint shape, so words on it stay readable */
 }
 
 /* ── Side menu ── */
@@ -141,7 +141,7 @@
     font-size: clamp(1.4rem, 2.9vw, 2.3rem);
     line-height: 1.35;
     color: var(--cream);
-    text-shadow: 4px 4px 0 var(--primary);
+    text-shadow: 4px 4px 0 #000;
 }
 
 /* Short laptop screens: the whole menu fits without scrolling */

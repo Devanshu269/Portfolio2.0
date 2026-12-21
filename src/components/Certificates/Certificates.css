@@ -81,7 +81,7 @@
     padding: 12px 10px;
     font-size: 1.45rem;
     line-height: 1.1;
-    background: repeating-linear-gradient(transparent 0 3px, rgba(0, 0, 0, 0.22) 3px 5px), #1b2a5c;
+    background: #121020;
     border: solid var(--ink);
     border-width: 8px 12px;
     outline: 4px solid var(--primary-dark);
@@ -94,7 +94,7 @@
 }
 
 .arcade:is(:hover, :focus-visible) .arcade-screen {
-    background-color: #2b4190;
+    background-color: #2a2540;
 }
 
 .arcade:is(:hover, :focus-visible) .arcade-art {
