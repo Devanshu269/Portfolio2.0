@@ -15,6 +15,7 @@ import AskMe from './components/AskMe/AskMe';
 import { askJacki } from './components/AskMe/chat';
 import GameMenu from './components/GameMenu/GameMenu';
 import { SCREENS } from './components/GameMenu/screens';
+import { readSaved, save } from './storage';
 
 const SECTIONS = {
   ask: AskMe,
@@ -31,14 +32,8 @@ const SECTIONS = {
 // When the AI is down the question box is locked for this long, then visitors can try again
 const RETRY_AFTER = 5 * 60 * 1000;
 
-// The loading screen plays once per visitor. Browsers that block storage see it every time.
+// The loading screen plays once per visitor
 const INTRO_SEEN = 'portfolio-intro-seen';
-const introSeen = () => {
-  try { return localStorage.getItem(INTRO_SEEN) === 'yes'; } catch { return false; }
-};
-const saveIntroSeen = () => {
-  try { localStorage.setItem(INTRO_SEEN, 'yes'); } catch { /* storage is blocked */ }
-};
 
 const HOME_TITLE = '► Devanshu Shekhar | Full Stack Developer';
 
@@ -54,7 +49,7 @@ const subscribeToHash = (onChange) => {
 const readHash = () => window.location.hash.slice(1);
 
 function App() {
-  const [loading, setLoading] = useState(() => !introSeen() && !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [loading, setLoading] = useState(() => !readSaved(INTRO_SEEN) && !matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [down, setDown] = useState(false);
   const [messages, setMessages] = useState([GREETING]);
   const hash = useSyncExternalStore(subscribeToHash, readHash);
@@ -101,7 +96,7 @@ function App() {
       <CustomCursor />
       <Rooftop />
       {loading ? (
-        <Loader onStart={() => { saveIntroSeen(); setLoading(false); }} />
+        <Loader onStart={() => { save(INTRO_SEEN, 'yes'); setLoading(false); }} />
       ) : Section ? (
         <div className="game-screen">
           <GameMenu current={hash} />

@@ -1,9 +1,34 @@
 .dialogue {
     position: relative;
-    width: 100%;
-    display: block;
     padding: 20px 24px;
-    text-align: left;
+}
+
+.dialogue-head,
+.dialogue-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.dialogue-head {
+    margin-bottom: 8px;
+}
+
+.dialogue-nav {
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.dialogue-nav button {
+    width: 44px;
+    height: 44px;
+    color: var(--primary-alt);
+    border: 2px solid var(--line);
+}
+
+.dialogue-nav button:hover {
+    border-color: var(--primary-alt);
 }
 
 /* Bubble tail, pointing down at him */
@@ -26,8 +51,6 @@
 }
 
 .dialogue-name {
-    display: block;
-    margin-bottom: 8px;
     font-family: 'Press Start 2P', monospace;
     font-size: 0.875rem;
     text-transform: uppercase;
@@ -35,7 +58,9 @@
 }
 
 .dialogue-lines {
+    width: 100%;
     display: grid;
+    text-align: left;
     font-size: 1.7rem;
     line-height: 1.3;
 }

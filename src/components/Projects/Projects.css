@@ -111,10 +111,18 @@
     font-size: 1.35rem;
 }
 
-/* Two main ones, then two rows of two small ones */
+/* Two main ones, then a row of three small ones */
 @media (min-width: 861px) {
     .billboards {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .billboard {
+        grid-column: span 2;
+    }
+
+    .billboard:nth-child(-n + 2) {
+        grid-column: span 3;
     }
 
     .billboard:nth-child(-n + 2) img {

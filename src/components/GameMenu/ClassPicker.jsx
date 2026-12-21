@@ -1,15 +1,17 @@
 import { useState } from 'react';
-import { useAudio } from '../../context/AudioContext';
+import { useAudio } from '../../context/useAudio';
+import { save } from '../../storage';
 import './ClassPicker.css';
 
 const CLASSES = ['warrior', 'mage', 'rogue']; // colours are in index.css
 
 const ClassPicker = () => {
     const { playSfx } = useAudio();
-    const [active, setActive] = useState(() => document.documentElement.dataset.theme || 'warrior');
+    const [active, setActive] = useState(() => document.documentElement.dataset.theme);
 
     const pick = (name) => {
         document.documentElement.setAttribute('data-theme', name);
+        save('portfolio-class', name);
         setActive(name);
         playSfx('victory');
     };

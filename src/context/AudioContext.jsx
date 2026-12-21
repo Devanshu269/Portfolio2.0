@@ -1,14 +1,5 @@
-import { createContext, useContext, useState, useCallback, useRef, useEffect } from 'react';
-
-const AudioContext = createContext(null);
-
-export const useAudio = () => {
-    const context = useContext(AudioContext);
-    if (!context) {
-        throw new Error('useAudio must be used within an AudioProvider');
-    }
-    return context;
-};
+import { useState, useRef, useEffect } from 'react';
+import { AudioContext } from './useAudio';
 
 export const AudioProvider = ({ children }) => {
     const [isMuted, setIsMuted] = useState(true); // Default to muted for UX
@@ -24,19 +15,7 @@ export const AudioProvider = ({ children }) => {
         }
     };
 
-    const toggleMute = useCallback(() => {
-        setIsMuted((prev) => {
-            const newState = !prev;
-            if (!newState) {
-                initAudio();
-                playSfx('coin'); // play a sound to confirm it's on
-            }
-            return newState;
-        });
-    }, []);
-
-    const playSfx = useCallback((type) => {
-        if (isMuted) return;
+    const playSound = (type) => {
         initAudio();
 
         const ctx = audioCtxRef.current;
@@ -89,7 +68,16 @@ export const AudioProvider = ({ children }) => {
             default:
                 break;
         }
-    }, [isMuted]);
+    };
+
+    const playSfx = (type) => {
+        if (!isMuted) playSound(type);
+    };
+
+    const toggleMute = () => {
+        if (isMuted) playSound('coin'); // confirms the sound is on
+        setIsMuted(!isMuted);
+    };
 
     // Background Music Loop
     useEffect(() => {

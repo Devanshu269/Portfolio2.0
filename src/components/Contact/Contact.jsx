@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import PlayerSprite from '../PlayerSprite/PlayerSprite';
-import { useAudio } from '../../context/AudioContext';
+import { useAudio } from '../../context/useAudio';
 import './Contact.css';
 
 const Contact = () => {
@@ -93,7 +93,7 @@ const Contact = () => {
                         {isLoading ? 'Sending...' : 'Send postcard'}
                     </button>
                     <p role="status">
-                        {submitStatus === 'error' && "That didn't send. Please try again."}
+                        {submitStatus === 'error' && <>That didn't send. Please try again, or email me at <a href="mailto:devanshu.shekhar2@gmail.com">devanshu.shekhar2@gmail.com</a>.</>}
                     </p>
                 </div>
             </form>

@@ -3,7 +3,6 @@ import './Projects.css';
 
 // Project Images
 import imgAOT from '../../assets/projects/aot_project_1782574504692.webp';
-import imgNote from '../../assets/projects/notes.webp';
 import imgHtmlMarkDown from '../../assets/projects/HtmlMarkDown.webp';
 import imgRockPaperScissorGame from '../../assets/projects/rockPaperScissor.webp';
 import imgJobJuggler from '../../assets/projects/jobJuggler.webp';
@@ -37,7 +36,7 @@ const PROJECTS = [
     },
     {
         title: "Attack On Titan Universe",
-        description: "A visually stunning, dynamic React web application that provides rich information, character details, and live data from the Attack on Titan universe.",
+        description: "A fan site for the anime. Browse characters, titans, episodes and cast, with live data from two public APIs.",
         image: imgAOT,
         tags: ["React", "CSS Modules", "REST API", "Framer Motion"],
         github: "https://github.com/Devanshu269/AttackOfTitan",
@@ -45,7 +44,7 @@ const PROJECTS = [
     },
     {
         title: "Markdown to HTML Converter",
-        description: "A modern, responsive web utility that converts Markdown text to HTML in real-time, featuring a live preview and support for multiple Markdown extensions.",
+        description: "Turns Markdown into HTML as you type, with a live preview and one-click copy or download. I wrote the parser myself, without a library.",
         image: imgHtmlMarkDown,
         tags: ["HTML", "CSS", "JavaScript"],
         github: "https://github.com/Devanshu269/HTMLMarkDown",
@@ -53,19 +52,11 @@ const PROJECTS = [
     },
     {
         title: "Rock Paper Scissors Game",
-        description: "A classic Rock Paper Scissors game with a modern interface, featuring multiple game modes, score tracking, and smooth animations.",
+        description: "Play against the computer, first to 3, 5, 7 or 10. It has win streaks, a match history and keyboard controls.",
         image: imgRockPaperScissorGame,
         tags: ["HTML", "CSS", "JavaScript"],
         github: "https://github.com/Devanshu269/RockPaperScissorGame",
         live: "https://codepen.io/editor/Nikozy/pen/01a17415-f248-7905-82d5-fba8bf4d685f"
-    },
-    {
-        title: "Task Note App",
-        description: "A small notes app with Markdown formatting. Notes are saved in the browser, so they are still there next time.",
-        image: imgNote,
-        tags: ["HTML", "CSS", "JavaScript"],
-        github: "https://github.com/Devanshu269/Notes",
-        live: ""
     },
 ];
 

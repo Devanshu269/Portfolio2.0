@@ -1,5 +1,5 @@
 import { Github, Linkedin, Code2, Mail, Volume2, VolumeX } from 'lucide-react';
-import { useAudio } from '../../context/AudioContext';
+import { useAudio } from '../../context/useAudio';
 import './SocialLinks.css';
 
 const SocialLinks = () => {

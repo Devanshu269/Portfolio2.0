@@ -8,7 +8,7 @@ import {
 } from 'react-icons/si';
 import { BiNetworkChart } from 'react-icons/bi';
 import './Skills.css';
-import { useAudio } from '../../context/AudioContext';
+import { useAudio } from '../../context/useAudio';
 
 const SKILLS = [
     { name: "HTML5", icon: <FaHtml5 />, color: "#E34F26", type: "Core Foundation", stats: "+100 Structure", desc: "The skeletal structure of every web-based entity." },

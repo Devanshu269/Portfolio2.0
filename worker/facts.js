@@ -31,17 +31,16 @@ Lowe's India (retail technology), Bengaluru, August 2022 to present. Main applic
 How the team works: Agile, with sprint planning in Jira and documentation in Confluence.
 Softnika Solutions, Bengaluru, May to June 2020: Web Developer Intern. Built a gaming website in React, PHP and SQL, with a shopping cart, an esports news feed, a game catalog with price comparison, and user accounts with order tracking.
 
-AWARDS (all at Lowe's India)
+AWARDS (Recognition screen, all at Lowe's India)
 - Team Excellence Award, 2 times: for timely feature delivery with thorough testing, continuous learning and decisive leadership in high-risk situations.
 - Individual Spot Award, 3 times: for delivering diverse features on time with strong collaboration across development, testing and support.
 
 PROJECTS (Projects screen, each with its source code on GitHub)
 - Job Juggler: his main personal project. A full-stack job application tracker with Kanban pipeline boards, interview scheduling, resumes, reminders and analytics, with Google and GitHub sign-in. React, Java, Spring Boot, MySQL. Hardest part: getting email delivered, because the host blocks SMTP, so password resets and reminders go through the Gmail API. Has a live version with a demo mode.
-- Attack On Titan Universe: React app with character details and live data from the anime. React, CSS Modules, REST API, Framer Motion. Has a live version.
+- Attack On Titan Universe: React fan site to browse characters, titans, episodes and cast, with live data from two public APIs. React, CSS Modules, REST API, Framer Motion. Has a live version.
 - Jacki, AI Portfolio Assistant: the AI chat on this site. Answers from a fixed set of facts, says so when it does not know, with usage limits, automated tests and backup answers for when the AI is down. React, JavaScript, Cloudflare Workers, AI (Gemma). Hardest part: stopping it from making things up. Try it on the Ask About Me screen.
-- Markdown to HTML Converter: converts in real time with a live preview. HTML, CSS, JavaScript. Has a live version.
-- Rock Paper Scissors Game: several game modes, score tracking and animations. HTML, CSS, JavaScript. Has a live version.
-- Task Note App: notes with Markdown formatting, saved in the browser. HTML, CSS, JavaScript. Source code only.
+- Markdown to HTML Converter: converts as you type, with a live preview and one-click copy or download. He wrote the parser himself, without a library. HTML, CSS, JavaScript. Has a live version.
+- Rock Paper Scissors Game: against the computer, first to 3, 5, 7 or 10, with win streaks, match history and keyboard controls. HTML, CSS, JavaScript. Has a live version.
 
 SKILLS (Skills screen)
 Front end: React, Next.js, Redux, JavaScript, TypeScript, HTML5, CSS3, Tailwind CSS, SASS, micro-frontends.

@@ -87,6 +87,11 @@
     line-height: 1.2;
 }
 
+.postcard [role='status'] a {
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
 .victory {
     position: absolute;
     inset: 0;

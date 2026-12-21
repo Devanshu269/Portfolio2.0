@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Trophy } from 'lucide-react';
 import './Recommendations.css';
 
 import avatarAnuja from '../../assets/avatar-anuja.webp';
@@ -8,6 +9,11 @@ import avatarAmit from '../../assets/avatar-amit.webp';
 import avatarSoumendu from '../../assets/avatar-soumendu.webp';
 import avatarRishindra from '../../assets/avatar-rishindra.webp';
 import avatarSaswata from '../../assets/avatar-saswata.webp';
+
+const AWARDS = [
+    { title: "Team Excellence Award", times: 2, reason: "Timely delivery, thorough testing and decisive leadership in high-risk situations." },
+    { title: "Individual Spot Award", times: 3, reason: "Delivering diverse features on time, working closely with development, testing and support." },
+];
 
 // `highlight` is a line taken word for word from `content`
 const TESTIMONIALS = [
@@ -68,8 +74,23 @@ const Recommendations = () => {
 
     return (
         <section className="section">
-            <p className="section-subtitle">Choose a Teammate</p>
-            <h2 className="section-title">Peer Recognition</h2>
+            <p className="section-subtitle">Achievements Unlocked</p>
+            <h2 className="section-title">Recognition</h2>
+
+            <h3 className="recognition-label">5 awards at Lowe's India</h3>
+            <ul className="awards">
+                {AWARDS.map(({ title, times, reason }) => (
+                    <li key={title} className="award rpg-window">
+                        <Trophy size={36} aria-hidden="true" />
+                        <div>
+                            <h4>{title} <span>x{times}</span></h4>
+                            <p>{reason}</p>
+                        </div>
+                    </li>
+                ))}
+            </ul>
+
+            <h3 className="recognition-label">What teammates say</h3>
 
             <div className="fighter rpg-window">
                 <img key={name} src={avatar} alt="" />
