@@ -2,6 +2,7 @@ import { useState } from 'react';
 import PlayerSprite from '../PlayerSprite/PlayerSprite';
 import SocialLinks from './SocialLinks';
 import ClassPicker from './ClassPicker';
+import { count } from '../../count';
 import resumePdf from '../../assets/Devanshu_Shekhar_Resume.pdf';
 import { SCREENS } from './screens';
 import './GameMenu.css';
@@ -29,7 +30,7 @@ const GameMenu = ({ current }) => {
                 </nav>
                 <ClassPicker />
                 <SocialLinks />
-                <a className="btn btn-alt" href={resumePdf} download="Devanshu_Shekhar_Resume.pdf">Resume</a>
+                <a className="btn btn-alt" href={resumePdf} download="Devanshu_Shekhar_Resume.pdf" onClick={() => count('resume')}>Resume</a>
             </div>
         </aside>
     );

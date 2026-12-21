@@ -3,6 +3,7 @@ import Dog from '../AskMe/Dog';
 import PlayerSprite from '../PlayerSprite/PlayerSprite';
 import SocialLinks from '../GameMenu/SocialLinks';
 import ClassPicker from '../GameMenu/ClassPicker';
+import { count } from '../../count';
 import resumePdf from '../../assets/Devanshu_Shekhar_Resume.pdf';
 import './Hero.css';
 
@@ -16,7 +17,7 @@ const Hero = ({ ask, down }) => (
             </div>
             <div className="hero-row">
                 <div className="hero-actions">
-                    <a className="btn btn-alt" href={resumePdf} download="Devanshu_Shekhar_Resume.pdf">Resume</a>
+                    <a className="btn btn-alt" href={resumePdf} download="Devanshu_Shekhar_Resume.pdf" onClick={() => count('resume')}>Resume</a>
                     <a className="btn" href="#contact">Contact</a>
                 </div>
                 <nav className="hero-links" aria-label="Sections">

@@ -15,16 +15,18 @@ const setup = ({ answer = 'He knows React.', allowed = true, fail } = {}) => {
         sqlite,
         saved: () => sqlite.prepare('SELECT question FROM unanswered').all().map(({ question }) => question),
         DB: {
-            prepare: (sql) => ({ sql, values: [], bind(...values) { return { ...this, values }; } }),
+            prepare: (sql) => ({ sql, values: [], bind(...values) { return { ...this, values }; }, run() { return sqlite.prepare(sql).run(...this.values); } }),
             batch: async (statements) => statements.map(({ sql, values }) => sqlite.prepare(sql).run(...values)),
         },
         LIMITER: { limit: async () => ({ success: allowed }) },
+        COUNT_LIMITER: { limit: async () => ({ success: allowed }) },
+        counts: () => sqlite.prepare('SELECT name, total FROM counts ORDER BY name').all().map(({ name, total }) => [name, total]),
         AI: { run: async (...args) => { calls.push(args); if (fail) throw new Error('daily limit'); return { choices: [{ message: { content: answer } }] }; } },
     };
 };
-const send = async (env, body, origin = SITE) => {
+const send = async (env, body, origin = SITE, path = '') => {
     const pending = [];
-    const res = await worker.fetch(new Request('https://chat.test', {
+    const res = await worker.fetch(new Request(`https://chat.test/${path}`, {
         method: 'POST', headers: { Origin: origin }, body: typeof body === 'string' ? body : JSON.stringify(body),
     }), env, { waitUntil: (promise) => pending.push(promise) });
     await Promise.all(pending);
@@ -75,4 +77,14 @@ test('saves only the newest question, and only when Jacki does not know', async 
 test('still answers when saving fails', async () => {
     const res = await send({ ...setup({ answer: 'UNKNOWN' }), DB: undefined }, { questions: ['Salary?'] });
     assert.equal(res.status, 200);
+});
+
+test('counts known names per day, without asking the AI', async () => {
+    const env = setup();
+    for (const name of ['resume', 'projects', 'resume']) assert.equal((await send(env, name, SITE, 'count')).status, 204);
+    assert.equal((await send(env, 'made-up', SITE, 'count')).status, 400);
+    assert.equal((await send(env, 'resume', 'https://other.test', 'count')).status, 403);
+    assert.equal((await send({ ...env, COUNT_LIMITER: { limit: async () => ({ success: false }) } }, 'resume', SITE, 'count')).status, 429);
+    assert.deepEqual(env.counts(), [['projects', 1], ['resume', 2]]);
+    assert.equal(env.calls.length, 0);
 });

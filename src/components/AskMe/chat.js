@@ -1,7 +1,7 @@
 import { TOPICS, getAnswer } from './answers.js';
 
 // Address of the Worker in /worker
-const CHAT_URL = 'https://portfolio-chat.devanshu269.workers.dev';
+export const CHAT_URL = 'https://portfolio-chat.devanshu269.workers.dev';
 
 const DOWN = "Sorry, I'm down right now, so I can't answer that one. I'll be back in some time! You can still pick one of the questions below, or use the Contact screen.";
 const TOO_FAST = 'You ask faster than I can fetch! Give me a minute, then try again.';

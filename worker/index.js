@@ -1,8 +1,10 @@
 import { FACTS } from './facts.js';
+import { SCREENS } from '../src/components/GameMenu/screens.js';
 
 const MODEL = '@cf/google/gemma-4-26b-a4b-it';
 const ALLOWED_ORIGINS = ['https://devanshu269.github.io', 'http://localhost:5173'];
 const MAX_LENGTH = 300; // same as the question box on the site
+const COUNTED = ['resume', 'home', ...SCREENS.map(({ id }) => id)];
 
 const OFF_TOPIC = "I only know about Devanshu. Ask me about his work, projects, skills or studies!";
 const UNKNOWN = "I don't know that one, and I won't make it up. You can ask Devanshu directly at devanshu.shekhar2@gmail.com.";
@@ -52,6 +54,14 @@ const saveUnanswered = async (db, question) => {
     }
 };
 
+const addCount = async (db, name) => {
+    try {
+        await db.prepare("INSERT INTO counts VALUES (date('now'), ?, 1) ON CONFLICT DO UPDATE SET total = total + 1").bind(name).run();
+    } catch (error) {
+        console.error('Counting failed:', error.message);
+    }
+};
+
 export default {
     async fetch(request, env, ctx) {
         const origin = request.headers.get('Origin');
@@ -63,7 +73,16 @@ export default {
         if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
         if (request.method !== 'POST') return reply({ error: 'method' }, 405);
 
-        const { success } = await env.LIMITER.limit({ key: request.headers.get('CF-Connecting-IP') ?? 'unknown' });
+        const visitor = { key: request.headers.get('CF-Connecting-IP') ?? 'unknown' };
+        if (new URL(request.url).pathname === '/count') {
+            if (!(await env.COUNT_LIMITER.limit(visitor)).success) return reply({ error: 'too many' }, 429);
+            const name = await request.text();
+            if (!COUNTED.includes(name)) return reply({ error: 'bad name' }, 400);
+            ctx.waitUntil(addCount(env.DB, name));
+            return new Response(null, { status: 204, headers });
+        }
+
+        const { success } = await env.LIMITER.limit(visitor);
         if (!success) return reply({ error: 'too many questions' }, 429);
 
         const questions = readQuestions(await request.json().catch(() => null));

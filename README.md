@@ -15,7 +15,7 @@ Welcome to **Portfolio 2.0**, my personal website built like a retro pixel art g
 - **Jacki, the AI dog:** Ask him anything about my work. He answers from a fixed set of facts, and says so when he doesn't know.
 - **Pick a Class:** Warrior, Mage or Rogue changes the colors of the whole site.
 - **Rooftop at Night:** Every screen sits in front of the same pixel city, with twinkling stars and windows that switch on and off.
-- **Cartridge Loading Screen:** A cartridge slides into a console and the TV switches on. It plays once per visitor, you can skip it, and it stays off for visitors who prefer reduced motion.
+- **Cartridge Loading Screen:** A cartridge slides into a console and the TV switches on. You can skip it, and it stays off for visitors who prefer reduced motion.
 - **Arcade Certificates:** Each certificate is an arcade machine you can open.
 - **Postcard Contact Form:** Write a message on a pixel postcard and send it straight to my inbox.
 - **Game Cursor and Sounds:** A pixel arrow that turns into a tapping hand over anything clickable, and optional retro sounds (off by default).
@@ -69,6 +69,11 @@ If it says you are not logged in, run `npx wrangler login` first. If the AI is d
 Questions Jacki can't answer are saved in a Cloudflare D1 database for 90 days: only the text and the day, never who asked. Read them to see what `facts.js` is missing:
 ```bash
 npx wrangler d1 execute portfolio-chat --remote --config worker/wrangler.jsonc --command "SELECT asked_on, question FROM unanswered ORDER BY asked_on DESC"
+```
+
+The same database counts how often each screen and the resume are opened per day, with nothing about the visitor. To see the last 30 days:
+```bash
+npx wrangler d1 execute portfolio-chat --remote --config worker/wrangler.jsonc --command "SELECT name, SUM(total) AS opened FROM counts WHERE day > date('now', '-30 days') GROUP BY name ORDER BY opened DESC"
 ```
 
 To run the chat tests:
