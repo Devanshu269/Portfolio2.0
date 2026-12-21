@@ -68,30 +68,12 @@ const TESTIMONIALS = [
     }
 ];
 
-const Recommendations = () => {
+const Teammates = () => {
     const [current, setCurrent] = useState(0);
     const { name, role, avatar, highlight, content } = TESTIMONIALS[current];
 
     return (
-        <section className="section">
-            <p className="section-subtitle">Achievements Unlocked</p>
-            <h2 className="section-title">Recognition</h2>
-
-            <h3 className="recognition-label">5 awards at Lowe's India</h3>
-            <ul className="awards">
-                {AWARDS.map(({ title, times, reason }) => (
-                    <li key={title} className="award rpg-window">
-                        <Trophy size={36} aria-hidden="true" />
-                        <div>
-                            <h4>{title} <span>x{times}</span></h4>
-                            <p>{reason}</p>
-                        </div>
-                    </li>
-                ))}
-            </ul>
-
-            <h3 className="recognition-label">What teammates say</h3>
-
+        <>
             <div className="fighter rpg-window">
                 <img key={name} src={avatar} alt="" />
                 <div>
@@ -110,6 +92,38 @@ const Recommendations = () => {
             </div>
 
             <blockquote className="fighter-quote rpg-window" aria-live="polite">"{content}"</blockquote>
+        </>
+    );
+};
+
+const Awards = () => (
+    <ul className="awards">
+        {AWARDS.map(({ title, times, reason }) => (
+            <li key={title} className="award rpg-window">
+                <Trophy size={72} aria-hidden="true" />
+                <h3>{title}</h3>
+                <p className="award-times">Won {times} times at Lowe's India</p>
+                <p>{reason}</p>
+            </li>
+        ))}
+    </ul>
+);
+
+const Recommendations = () => {
+    const [showAwards, setShowAwards] = useState(false);
+
+    return (
+        <section className="section">
+            <p className="section-subtitle">Achievements Unlocked</p>
+            <div className="recognition-head">
+                <h2 className="section-title">Recognition</h2>
+                <div className="recognition-tabs" role="group" aria-label="Show">
+                    <button type="button" aria-pressed={!showAwards} onClick={() => setShowAwards(false)}>Teammates ({TESTIMONIALS.length})</button>
+                    <button type="button" aria-pressed={showAwards} onClick={() => setShowAwards(true)}>Awards ({AWARDS.reduce((sum, { times }) => sum + times, 0)})</button>
+                </div>
+            </div>
+
+            {showAwards ? <Awards /> : <Teammates />}
         </section>
     );
 };
