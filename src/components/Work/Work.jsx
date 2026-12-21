@@ -12,24 +12,28 @@ const Work = () => {
                     title: "Software Engineer",
                     period: "Oct 2024 – Present",
                     achievements: [
-                        "Leading development initiatives and mentoring junior developers to architect scalable solutions for enterprise-level applications.",
-                        "<strong>Architected and implemented a micro-frontend solution</strong> using Webpack Module Federation, consolidating 5 separate applications into a single host to dramatically improve performance, maintainability, and development efficiency.",
-                        "Upgraded the core front-end technology stack by leveraging <strong>React.memo</strong> and <strong>useCallback</strong>, and conducted extensive code reviews—achieving a <strong>30% increase in performance</strong> and faster load times.",
-                        "Implemented a comprehensive monitoring and deployment strategy using <strong>Grafana and Prometheus</strong> for real-time server health tracking, while driving Agile execution via Jira and Confluence.",
-                        "Fostered cross-team collaboration to streamline best practices and technical decisions across the development lifecycle."
+                        "Led a <strong>full UI redesign</strong> of the application in partnership with UX designers, rebuilding it on Lowe's Backyard design system and new frontend architecture standards to create a consistent, reusable component framework adopted across teams.",
+                        "Built a <strong>Backend-for-Frontend (BFF) layer in Node.js</strong> to aggregate and optimize downstream API calls, reducing payload size and network requests for the React frontend.",
+                        "Built a <strong>configurable file-upload pipeline</strong> end to end, from a validated React frontend to a Spring Boot service layer, cutting the time to onboard a new file configuration <strong>from 5 days to 1 day</strong>.",
+                        "Developed and launched a location-specific capability framework across <strong>2,000 stores</strong>, enabling regional fulfillment rules and <strong>increasing the order fulfillment rate by 15%</strong>.",
+                        "Upgraded the core frontend stack using React.memo and useCallback, achieving a <strong>30% increase in performance</strong> and faster load times.",
+                        "<strong>Mentored junior developers</strong> through code reviews and technical guidance, raising code quality and best-practice adoption across teams."
                     ],
-                    tags: ["Micro-Frontends", "Webpack", "React.js", "Grafana", "Prometheus", "Spring Boot"]
+                    tags: ["React", "Node.js", "Spring Boot", "Design Systems", "Grafana", "Prometheus"]
                 },
                 {
                     title: "Associate Software Engineer",
                     period: "Aug 2022 – Oct 2024",
                     achievements: [
-                        "Revamped the shipment tracking and pricing analysis interface, as well as intuitive <strong>React-based dashboards</strong> (like the Assortment Dashboard), <strong>boosting user satisfaction by 25%</strong> and improving on-time delivery visibility by 20%.",
-                        "Developed a fully configurable <strong>file upload architecture</strong> with built-in UI validation, reducing implementation time for new uploads from 3 days to just 1 hour via modular automation.",
-                        "Engineered robust <strong>RESTful Web Services</strong> utilizing <strong>Java and Spring Boot</strong>, streamlining critical data exchange with third-party applications and proactively resolving technical debt.",
-                        "Successfully implemented secure <strong>SSO login</strong> architecture alongside early micro-frontend concepts, while providing critical on-call support for robust microservices."
+                        "<strong>Architected a micro-frontend platform</strong> using Webpack Module Federation, consolidating 5 independent applications into a single host app to improve performance and maintainability.",
+                        "<strong>Modernized the item assortment management system</strong> with redesigned UI/UX workflows, improving operational consistency across all retail stores and increasing user engagement.",
+                        "Revamped the shipment tracking and pricing analysis interface, <strong>boosting user satisfaction by 25%</strong> and improving on-time delivery visibility by 20%.",
+                        "Introduced <strong>automated testing with Jest and Enzyme</strong>, increasing test coverage by 30% and reducing post-release defects by 25%.",
+                        "Engineered <strong>RESTful web services in Java and Spring Boot</strong>, streamlining data exchange with third-party applications.",
+                        "Consolidated <strong>Vault secret updates</strong> from 15 services down to 2, reducing manual effort and simplifying the team's deployment workflow.",
+                        "Implemented secure <strong>SSO login</strong> and provided on-call support for the microservices."
                     ],
-                    tags: ["React", "Java", "Spring Boot", "REST APIs", "SSO", "UI/UX"]
+                    tags: ["Micro-Frontends", "Webpack", "React", "Java", "Spring Boot", "REST APIs", "Jest", "SSO"]
                 }
             ]
         },

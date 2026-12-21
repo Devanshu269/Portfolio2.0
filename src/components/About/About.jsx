@@ -11,7 +11,7 @@ const LINES = [
 
 const INTERESTS = [
     { icon: <Gamepad2 />, label: "Valorant & FPS", desc: "Immortal rank grinder, clutch specialist" },
-    { icon: <Tv />, label: "Shonen Anime", desc: "One Piece, AoT, JJK — storytelling fuel" },
+    { icon: <Tv />, label: "Shonen Anime", desc: "Black Clover, AoT, JJK — storytelling fuel" },
     { icon: <Heart />, label: "Badminton", desc: "For agility & mental sharpness" }
 ];
 

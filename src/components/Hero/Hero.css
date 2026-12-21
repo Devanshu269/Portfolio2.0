@@ -1,21 +1,22 @@
 .hero {
     --bar: 96px;
+    --edge: max(40px, calc(50vw - 648px));
     min-height: 100svh;
     display: grid;
     grid-template: auto 1fr var(--bar) / minmax(0, 1fr);
 }
 
 .hero > :not(.hero-ask) {
-    margin-inline: 40px;
+    margin-inline: var(--edge);
 }
 
 .hero-header {
     padding-top: 40px;
-    text-align: center;
+    text-align: left;
 }
 
 .hero-header h1 {
-    font-size: 2.9rem;
+    font-size: clamp(2.1rem, 3.3vw, 2.9rem);
     line-height: 1.3;
     color: var(--cream);
     text-shadow: 5px 5px 0 var(--primary);
@@ -25,21 +26,33 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 0 18px;
     margin-top: 8px;
     font-size: 1.95rem;
     line-height: 1.2;
 }
 
+/* Buttons and links share a line, or the links drop below as a group */
+.hero-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 28px;
+    max-width: 72vw; /* stays clear of the moon on the right */
+    margin-top: 18px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 16px;
+}
+
 .hero-links {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 6px 22px;
-    max-width: min(780px, 54vw); /* wraps before it reaches the moon */
-    margin: 16px auto 0;
+    gap: 2px 20px;
 }
 
 .hero-links > a:not(.btn) {
@@ -65,14 +78,10 @@
     padding: 16px 0 calc(var(--ledge) - var(--bar));
 }
 
-.hero-avatar {
+.hero-sprite {
     grid-area: 1 / 2;
     align-self: end;
     margin-bottom: -2px;
-}
-
-.hero-sprite {
-    display: block;
     width: 180px;
     height: 310px;
     transform-origin: bottom;
@@ -84,27 +93,11 @@
     50% { transform: scaleY(0.984); }
 }
 
-.hero-hint,
 .hero-bubble {
     grid-area: 1 / 3;
     position: relative;
     place-self: start;
     margin-top: 40px;
-}
-
-/* Small "..." that invites you to point at him */
-.hero-hint {
-    padding: 0 14px 8px;
-    font-size: 2rem;
-    line-height: 1;
-    color: var(--cream);
-    background: var(--card);
-    border: 4px solid var(--line);
-    animation: bounce 1.2s steps(1) infinite;
-}
-
-.hero-bubble {
-    display: none;
     max-width: 330px;
     text-wrap: balance;
     padding: 16px 22px;
@@ -123,29 +116,10 @@
     border-right-color: var(--line);
 }
 
-.hero-avatar:is(:hover, :focus-visible) ~ .hero-bubble {
-    display: block;
-}
-
-.hero-avatar:is(:hover, :focus-visible) ~ .hero-hint {
-    display: none;
-}
-
-/* Touch screens cannot hover, so he just says it */
-@media (hover: none) {
-    .hero-bubble {
-        display: block;
-    }
-
-    .hero-hint {
-        display: none;
-    }
-}
-
 .hero-player .class-picker {
     grid-area: 1 / 1;
-    place-self: end;
-    margin-bottom: 20px;
+    place-self: start end;
+    margin-top: 40px; /* level with the greeting */
 }
 
 /* ── Question bar ── */
@@ -156,7 +130,7 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    padding: 0 max(72px, calc(50vw - 648px));
+    padding: 0 var(--edge);
     background: var(--ink);
     border-top: 4px solid var(--line);
 }
@@ -194,11 +168,19 @@
     }
 
     .hero-header h1 {
-        font-size: 2.5rem;
+        font-size: clamp(2rem, 3vw, 2.5rem);
     }
 
-    .hero-links {
-        margin-top: 10px;
+    .hero-row {
+        margin-top: 12px;
+    }
+
+    .hero-actions .btn {
+        min-height: 46px;
+    }
+
+    .hero-links > a:not(.btn) {
+        min-height: 38px;
     }
 
     .hero-sprite {
@@ -218,6 +200,7 @@
 
     .hero-header {
         padding-top: 24px;
+        text-align: center;
     }
 
     .hero-header h1 {
@@ -226,12 +209,19 @@
     }
 
     .hero-role {
+        justify-content: center;
         font-size: 1.6rem;
     }
 
-    .hero-links {
-        gap: 4px 20px;
+    .hero-row {
+        justify-content: center;
         max-width: none;
+        margin-top: 14px;
+    }
+
+    .hero-links {
+        justify-content: center;
+        gap: 4px 20px;
     }
 
     .hero-ask {
@@ -256,11 +246,10 @@
     }
 }
 
-/* Phones: his words go above him and the classes stack beside him */
+/* Phones: classes in a row on top, then him with his words beside him */
 @media (max-width: 600px) {
     .hero-links {
         gap: 2px 16px;
-        margin-top: 10px;
     }
 
     .hero-links > a:not(.btn) {
@@ -268,48 +257,29 @@
     }
 
     .hero-player {
-        gap: 18px 14px;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 14px 24px;
     }
 
-    .hero-avatar {
-        grid-area: 2 / 2;
+    .hero-player .class-picker {
+        grid-area: 1 / 1 / 2 / -1;
+        place-self: center;
+        margin: 0;
     }
 
     .hero-sprite {
+        grid-area: 2 / 1;
         width: 108px;
         height: 186px;
     }
 
-    .hero-bubble,
-    .hero-hint {
-        grid-area: 1 / 1 / 2 / -1;
-        justify-self: center;
-        margin-top: 0;
-    }
-
     .hero-bubble {
-        max-width: none;
-        padding: 8px 12px;
-        font-size: 1.5rem;
+        grid-area: 2 / 2;
+        margin-top: 12px;
+        padding: 10px 14px;
+        font-size: 1.45rem;
         line-height: 1.15;
-        text-align: center;
-    }
-
-    .hero-bubble::before {
-        top: 100%;
-        right: calc(50% - 10px);
-        border-width: 14px 10px 0;
-        border-color: var(--line) transparent transparent;
-    }
-
-    .hero-player .class-picker {
-        grid-area: 2 / 1;
-        grid-template-columns: 1fr;
-        gap: 6px;
-        width: 100%;
-        max-width: 110px;
-        margin-bottom: 8px;
-        padding: 8px;
+        text-wrap: wrap;
     }
 }
 
@@ -319,11 +289,22 @@
     }
 
     .hero-header h1 {
-        font-size: 6vw;
+        font-size: 5.2vw; /* one line */
+    }
+
+    /* Label beside the buttons, to save height */
+    .hero-player .class-picker {
+        grid-template-columns: repeat(4, auto);
+        align-items: center;
+        padding: 6px 10px;
+    }
+
+    .hero-player .class-picker p {
+        grid-column: auto;
     }
 
     .hero-player {
-        gap: 0 12px;
+        row-gap: 8px;
         padding-top: 8px;
     }
 
@@ -332,20 +313,10 @@
         height: 124px;
     }
 
-    /* No height for his words above him, so they go beside him */
-    .hero-bubble,
-    .hero-hint {
-        grid-area: 2 / 3;
-        place-self: center start;
-    }
-
     .hero-bubble {
-        padding: 6px;
-        font-size: 1.2rem;
-        line-height: 1.05;
-    }
-
-    .hero-bubble::before {
-        display: none;
+        margin-top: 0;
+        padding: 6px 12px;
+        font-size: 1.4rem;
+        line-height: 1.1;
     }
 }

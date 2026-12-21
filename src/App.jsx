@@ -43,7 +43,7 @@ const subscribeToHash = (onChange) => {
 const readHash = () => window.location.hash.slice(1);
 
 function App() {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [messages, setMessages] = useState([GREETING]);
   const hash = useSyncExternalStore(subscribeToHash, readHash);
   const Section = Object.hasOwn(SECTIONS, hash) ? SECTIONS[hash] : null;

@@ -6,8 +6,6 @@ import ClassPicker from '../GameMenu/ClassPicker';
 import resumePdf from '../../assets/Devanshu_Shekhar_Resume.pdf';
 import './Hero.css';
 
-const GREETING = "Hi, I'm Devanshu! I'm a software engineer at Lowe's India.";
-
 const Hero = ({ ask }) => (
     <div className="hero">
         <header className="hero-header">
@@ -16,25 +14,26 @@ const Hero = ({ ask }) => (
                 <p>Full stack developer</p>
                 <SocialLinks />
             </div>
-            <nav className="hero-links" aria-label="Sections">
-                <a className="btn btn-alt" href={resumePdf} download="Devanshu_Shekhar_Resume.pdf">Resume</a>
-                <a className="btn" href="#contact">Contact</a>
-                <a href="#work">Work</a>
-                <a href="#projects">Projects</a>
-                <a href="#skills">Skills</a>
-                <a href="#about">About Me</a>
-                <a href="#education">Education</a>
-                <a href="#certificates">Certificates</a>
-                <a href="#recommendations">Recognition</a>
-            </nav>
+            <div className="hero-row">
+                <div className="hero-actions">
+                    <a className="btn btn-alt" href={resumePdf} download="Devanshu_Shekhar_Resume.pdf">Resume</a>
+                    <a className="btn" href="#contact">Contact</a>
+                </div>
+                <nav className="hero-links" aria-label="Sections">
+                    <a href="#work">Work</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#about">About Me</a>
+                    <a href="#education">Education</a>
+                    <a href="#certificates">Certificates</a>
+                    <a href="#recommendations">Recognition</a>
+                </nav>
+            </div>
         </header>
 
         <div className="hero-player">
-            <button type="button" className="hero-avatar" aria-label={GREETING}>
-                <PlayerSprite className="hero-sprite" />
-            </button>
-            <p className="hero-hint" aria-hidden="true">...</p>
-            <p className="hero-bubble rpg-window" aria-hidden="true">{GREETING}</p>
+            <PlayerSprite className="hero-sprite" />
+            <p className="hero-bubble rpg-window">Welcome to my rooftop! I'm Devanshu. Have a look around, or ask my cat anything.</p>
             <ClassPicker />
         </div>
 

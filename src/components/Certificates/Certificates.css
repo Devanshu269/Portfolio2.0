@@ -1,100 +1,211 @@
-.shelf {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(225px, 45%), 1fr));
-    gap: 22px;
-    padding-top: 12px; /* room to lift the top row */
-    overflow: hidden; /* trims the board at the last column */
+.arcade-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 20px;
 }
 
-.shelf li {
-    position: relative;
-    display: grid;
-    padding: 0 6px 16px;
+.arcade-nav {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    white-space: nowrap;
 }
 
-/* The board runs on through the gap to the next cartridge */
-.shelf li::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: calc(100% + 22px);
-    height: 16px;
-    background: #6b4636;
-    border-top: 4px solid #96624a;
+.arcade-nav .btn {
+    width: 50px;
+    padding: 0;
 }
 
-.shelf li:nth-child(4n + 1) { --label: #d9574a; }
-.shelf li:nth-child(4n + 2) { --label: #3f9c94; }
-.shelf li:nth-child(4n + 3) { --label: #d99a2b; }
-.shelf li:nth-child(4n) { --label: #7d68c9; }
-
-/* Plastic shell: grip lines on top, notched corners, a sticker inside */
-.cartridge {
+/* One row standing on the roof, four in view. The rest slide in. */
+.arcades {
+    --shown: 4;
+    --gap: 24px;
+    flex: 1;
     display: grid;
-    grid-template-rows: auto 1fr auto;
-    gap: 10px;
-    padding: 30px 14px 12px;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--shown) - 1) * var(--gap)) / var(--shown));
+    gap: var(--gap);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* the arrows and the count show there is more */
+}
+
+.arcades li {
+    display: grid;
+    scroll-snap-align: start;
+}
+
+/* An arcade machine: wide sign and controls, narrower screen and base */
+.arcade {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-height: 500px;
+    margin-top: auto;
+    height: 100%;
+    padding-top: 10px;
+    text-align: center;
     color: var(--cream);
-    background:
-        repeating-linear-gradient(90deg, #2a2440 0 6px, transparent 6px 14px) 50% 9px / 126px 12px no-repeat,
-        #4a4368;
-    clip-path: polygon(0 12px, 12px 12px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 12px, 100% 12px, 100% 100%, 0 100%);
-    transition: translate 0.15s steps(3);
 }
 
-.cartridge:is(:hover, :focus-visible) {
-    translate: 0 -12px;
-    background-color: #645b8a;
+.arcade:focus-visible {
+    outline-offset: -3px;
+    box-shadow: none;
 }
 
-.cartridge-art {
-    height: 96px;
+.arcade-sign {
     display: grid;
     place-items: center;
-    color: #fff;
-    background:
-        linear-gradient(transparent 80%, rgba(0, 0, 0, 0.3) 80%),
-        var(--label);
+    width: 100%;
+    min-height: 66px;
+    padding: 6px 8px;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--ink);
+    background: var(--primary-alt);
     border: 4px solid var(--ink);
+    box-shadow: inset 0 -6px rgba(23, 20, 42, 0.18);
 }
 
-.cartridge h3 {
-    min-height: 3em;
-    font-size: 0.75rem;
-    line-height: 1.5;
+.arcade-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: calc(100% - 16px);
+    padding: 12px 10px;
+    font-size: 1.45rem;
+    line-height: 1.1;
+    background: repeating-linear-gradient(transparent 0 3px, rgba(0, 0, 0, 0.22) 3px 5px), #1b2a5c;
+    border: solid var(--ink);
+    border-width: 8px 12px;
+    outline: 4px solid var(--primary-dark);
+    outline-offset: -4px;
 }
 
-.cartridge-open {
-    font-size: 1.4rem;
-    line-height: 1.2;
-    color: var(--primary-alt);
+.arcade-art {
+    height: 100px;
+    max-width: 90%;
 }
 
-.cartridge:hover .cartridge-open {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+.arcade:is(:hover, :focus-visible) .arcade-screen {
+    background-color: #2b4190;
 }
 
-@media (max-width: 600px) {
-    .shelf {
-        gap: 16px 10px;
+.arcade:is(:hover, :focus-visible) .arcade-art {
+    animation: arcade-hop 0.4s steps(1) infinite;
+}
+
+@keyframes arcade-hop {
+    50% { transform: translateY(-6px); }
+}
+
+/* Joystick and two buttons */
+.arcade-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+    height: 40px;
+    background: var(--primary);
+    border: 4px solid var(--ink);
+    box-shadow: inset 0 -6px var(--primary-dark);
+}
+
+.arcade-controls i {
+    width: 14px;
+    height: 14px;
+    margin-bottom: 6px;
+    background: var(--primary-alt);
+    box-shadow: 0 4px var(--ink);
+}
+
+.arcade-controls i:first-child {
+    width: 8px;
+    height: 30px;
+    margin: 0 24px 22px 0;
+    background: linear-gradient(var(--cream) 12px, var(--ink) 12px);
+    box-shadow: -4px -9px 0 -4px var(--cream), 4px -9px 0 -4px var(--cream);
+}
+
+.arcade-door {
+    width: calc(100% - 16px);
+    padding: 10px 6px 12px;
+    font-size: 1.35rem;
+    line-height: 1.15;
+    background: var(--primary-dark);
+    border: solid var(--ink);
+    border-width: 0 4px 6px;
+}
+
+.arcade-open {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 2px 12px;
+    background: var(--ink);
+}
+
+.arcade:is(:hover, :focus-visible) .arcade-open {
+    color: var(--ink);
+    background: var(--primary-alt);
+}
+
+/* The machines stand on the ledge on every screen size */
+.section-stage:has(.arcades) {
+    padding-bottom: var(--ledge);
+}
+
+@media (max-height: 760px) {
+    .section-stage:has(.arcades) > .section-subtitle {
+        display: none;
     }
 
-    .shelf li {
-        padding-inline: 2px;
+    .arcade-sign {
+        min-height: 54px;
+        font-size: 0.7rem;
     }
 
-    .cartridge {
-        padding: 28px 8px 8px;
+    .arcade-screen {
+        gap: 8px;
+        padding: 6px;
+        font-size: 1.3rem;
+        line-height: 1;
     }
 
-    .cartridge-art {
+    .arcade-art {
         height: 64px;
     }
 
-    .cartridge h3 {
-        min-height: 4.5em;
-        font-size: 0.625rem;
+    .arcade-door {
+        padding: 5px 6px 6px;
+    }
+}
+
+@media (max-width: 899px) {
+    .arcades {
+        --shown: 3;
+    }
+}
+
+/* Phones: one at a time, the next one peeks in */
+@media (max-width: 600px) {
+    .arcade-head {
+        flex-wrap: wrap;
+    }
+
+    .arcade-nav {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .arcades {
+        --gap: 16px;
+        grid-auto-columns: 80%;
     }
 }
