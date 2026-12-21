@@ -16,3 +16,11 @@
 @keyframes dog-show {
     50% { opacity: 1; }
 }
+
+.dog-tail {
+    animation: dog-wag 0.6s steps(1) infinite;
+}
+
+@keyframes dog-wag {
+    50% { transform: translateX(1px); }
+}

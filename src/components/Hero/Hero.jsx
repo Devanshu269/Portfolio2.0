@@ -34,11 +34,14 @@ const Hero = ({ ask, down }) => (
         <div className="hero-player">
             <PlayerSprite className="hero-sprite" />
             <p className="hero-bubble rpg-window">Welcome to my rooftop! I'm Devanshu. Have a look around, or ask my dog anything.</p>
+            <a href="#ask" className="hero-jacki" aria-label="Ask Jacki, my dog">
+                <Dog sitting />
+            </a>
             <ClassPicker />
         </div>
 
         <div className="hero-ask">
-            <a href="#ask" className="hero-dog">
+            <a href="#ask" className="hero-prompt">
                 <Dog />
                 {down ? "Jacki is down. He'll be back in some time." : 'Want to know more? Ask Jacki.'}
             </a>
