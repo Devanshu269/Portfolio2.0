@@ -1,14 +1,23 @@
-// shortcut: keyword matching only understands these topics, replace getAnswer when the AI is connected
+// Built-in answers, for the suggested questions and for when the AI cannot be reached
+// The first match wins, and suggestions are shown in this order
 export const TOPICS = [
-    { match: /\b(contact|hire|hiring|email|reach|available|availability|resume|cv)\b/i, question: 'How can I contact him?', answer: "Email him at devanshu.shekhar2@gmail.com or use the Contact screen. His resume is in the menu." },
-    { match: /\b(stud(y|ied)|education|degree|college|university|masters?|school|certificates?|certifications?)\b/i, question: 'Where did he study?', answer: "A Master's in Computer Science at Woolf University (2024 to 2026), after the Scaler bootcamp and a computer science degree at AMC Engineering College. He also has 10 certificates you can open." },
+    { match: /\bwhy\b.*\b(hire|him|choose|pick)\b/i, question: 'Why should I hire him?', answer: "He builds both the front end and the back end, and gets results: he raised the order fulfillment rate by 15% and made the front end 30% faster. His manager calls him dependable and high-ownership, and he's won 5 awards at Lowe's." },
+    { match: /\b(how long|how many years|years of|yoe)\b/i, question: 'How many years of experience?', answer: "4+ years full time, all at Lowe's India since August 2022. He joined as an Associate and is now a Software Engineer. He also did a web development internship in 2020." },
+    { match: /\b(open to|looking for|availab\w*|notice|remote|hybrid|office|relocat\w*)\b/i, question: 'Is he open to new roles?', answer: "Yes. He's looking for full stack or front end heavy roles, and remote, hybrid or office all work for him. He can relocate too. His notice period is 60 days." },
+    { match: /\b(impact|achievements?|accomplish\w*|results?|proud)\b/i, question: "What's his biggest impact?", answer: "He launched a framework across 2,000 Lowe's stores that raised the order fulfillment rate by 15%. He also cut the setup time for new file uploads from 5 days to 1 day." },
+    { match: /\b(awards?|prizes?|won)\b/i, question: 'Has he won any awards?', answer: "Yes, 5 at Lowe's India: the Team Excellence Award twice and the Individual Spot Award three times." },
+    { match: /\b(lead|leads|led|leader\w*|leading|mentor\w*)\b/i, question: 'Has he led or mentored anyone?', answer: "Yes. He led a full UI redesign with UX designers, and he mentors junior developers through code reviews and technical guidance." },
+    { match: /\b(contact|hire|hiring|email|reach|resume|cv)\b/i, question: 'How can I contact him?', answer: "Email him at devanshu.shekhar2@gmail.com or use the Contact screen. His resume is in the menu." },
+    { match: /\b(stud(y|ied)|education|degree|college|university|masters?|school|bootcamp)\b/i, question: 'Where did he study?', answer: "A Master's in Computer Science at Woolf University (2024 to 2026), after the Scaler bootcamp and a computer science degree at AMC Engineering College. He also has 10 certificates you can open." },
+    { match: /\b(certificates?|certifications?|certified|courses?)\b/i, question: 'What certificates does he have?', answer: "10 of them. The newest are JavaScript and Responsive Web Design from freeCodeCamp, both from 2026. The rest cover React, databases, SQL, Python, mobile apps and more. You can open them all on the Certificates screen." },
     { match: /\b(teammates?|team|colleagues?|manager|recommend\w*|people|recognition)\b/i, question: 'What do teammates say?', answer: 'His manager Anuja Nayak called him "a dependable, high-ownership engineer who consistently delivered on complex, high-impact projects". There are 7 of these on the Recognition screen.' },
     { match: /\b(fun|hobb(y|ies)|gam(e|es|ing|er)|anime|valorant|badminton|free time)\b/i, question: 'What does he do for fun?', answer: "Ranked Valorant, badminton and shōnen anime. Black Clover, Attack on Titan and Jujutsu Kaisen are on his list." },
+    { match: /\b(test|tests|tested|testing|jest|enzyme)\b/i, question: 'Does he write tests?', answer: "Yes. He introduced automated testing with Jest and Enzyme at Lowe's, which raised test coverage by 30% and cut defects after release by 25%." },
+    { match: /\b(this (site|website|page|portfolio)|who made you)\b/i, question: 'How was this site built?', answer: "Devanshu built it with React and Vite, in a retro pixel art style. My answers to typed questions come from an AI model running on Cloudflare." },
     { match: /\b(projects?|built|side quests?|juggler|apps?)\b/i, question: 'What has he built?', answer: "Start with Job Juggler, a full-stack job application tracker with Kanban boards, interview scheduling and analytics. It uses React, Java, Spring and SQL, and there's a live version on the Projects screen." },
     { match: /\b(skills?|stack|tech\w*|languages?|know|react|redux|java|javascript|typescript|spring|node|python|sql|front.?end|back.?end)\b/i, question: "What's his tech stack?", answer: "React, Redux and TypeScript on the front end. Java, Spring Boot, Node.js and Python on the back end, with PostgreSQL and MySQL for data." },
     { match: /\b(work\w*|jobs?|lowe'?s|role|company|experience|career|years?)\b/i, question: "What does he do at Lowe's?", answer: "He's a Software Engineer, promoted from Associate in October 2024. He works as a full stack developer on solutions for retail customers, taking part in UI/UX design and backend design, and mentors junior developers." },
 ];
 
-const UNKNOWN = "I don't know that one, and I won't make it up. You can ask Devanshu directly at devanshu.shekhar2@gmail.com.";
-
-export const getAnswer = (text) => TOPICS.find(({ match }) => match.test(text))?.answer ?? UNKNOWN;
+// undefined when no topic fits
+export const getAnswer = (text) => (TOPICS.find(({ question }) => question === text) ?? TOPICS.find(({ match }) => match.test(text)))?.answer;

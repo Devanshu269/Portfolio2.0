@@ -45,6 +45,16 @@
     border-bottom: 4px solid var(--line);
 }
 
+.ask-form input:disabled {
+    opacity: 0.6;
+}
+
+.ask-down {
+    font-size: 1.5rem;
+    line-height: 1.2;
+    color: var(--primary-alt);
+}
+
 .ask-face {
     flex: none;
     width: 80px;

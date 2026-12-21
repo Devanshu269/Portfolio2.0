@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import './AskMe.css';
 
-const AskForm = ({ ask }) => {
+const AskForm = ({ ask, waiting, down }) => {
     const [draft, setDraft] = useState('');
 
     const submit = (e) => {
         e.preventDefault();
-        if (!draft.trim()) return;
+        if (waiting || down || !draft.trim()) return;
         ask(draft.trim());
         setDraft('');
     };
@@ -16,11 +16,12 @@ const AskForm = ({ ask }) => {
             <input
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
-                placeholder="Type a question..."
+                placeholder={down ? 'Jacki is down' : 'Type a question...'}
+                disabled={down}
                 aria-label="Your question"
                 maxLength={300}
             />
-            <button type="submit" className="btn">Ask</button>
+            <button type="submit" className="btn" disabled={waiting || down}>Ask</button>
         </form>
     );
 };

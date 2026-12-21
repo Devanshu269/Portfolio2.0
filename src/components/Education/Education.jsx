@@ -7,7 +7,7 @@ const STAGES = [
     {
         level: "Master's",
         degree: "Master of Science in Computer Science",
-        period: "2024 – 2026",
+        period: "Sept 2024 – Aug 2026",
         institution: "Woolf University",
         description: "A rigorous, project-based postgraduate degree focused on advanced systems engineering and computational thinking. Specializing in state-of-the-art sub-areas including Artificial Intelligence & Machine Learning and Cloud & Full Stack Development.",
         accreditation: [
@@ -25,7 +25,7 @@ const STAGES = [
     {
         level: "Bootcamp",
         degree: "Scaler BootCamp",
-        period: "2021 – 2022",
+        period: "Sept 2021 – March 2023",
         institution: "Scaler Academy",
         description: "Specialized training focus on Data Structures & Algorithms (DSA) and advanced Frontend Development.",
         accreditation: [
@@ -43,7 +43,7 @@ const STAGES = [
     {
         level: "Bachelor's",
         degree: "Bachelor of Engineering (CS)",
-        period: "2017 – 2021",
+        period: "Aug 2017 – Aug 2021",
         institution: "AMC Engineering College",
         description: "Computer Science and Engineering. Built a strong foundation in core computer science principles.",
         accreditation: [
@@ -107,7 +107,7 @@ const Education = () => {
                         {i === current && <PlayerSprite className="building-player" />}
                         {i === STAGES.length - 1 && <span className="building-flag" />}
                         <span className="building-sign">{level}</span>
-                        <span className="building-period">{period}</span>
+                        <span className="building-period">{period.replace(/[A-Za-z]+ /g, '')}</span>
                         <span className="building-school">{institution}</span>
                     </button>
                 ))}

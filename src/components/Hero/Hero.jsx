@@ -6,7 +6,7 @@ import ClassPicker from '../GameMenu/ClassPicker';
 import resumePdf from '../../assets/Devanshu_Shekhar_Resume.pdf';
 import './Hero.css';
 
-const Hero = ({ ask }) => (
+const Hero = ({ ask, down }) => (
     <div className="hero">
         <header className="hero-header">
             <h1>Devanshu <span>Shekhar</span></h1>
@@ -40,9 +40,9 @@ const Hero = ({ ask }) => (
         <div className="hero-ask">
             <a href="#ask" className="hero-dog">
                 <Dog />
-                Want to know more? Ask Jacki.
+                {down ? "Jacki is down. He'll be back in some time." : 'Want to know more? Ask Jacki.'}
             </a>
-            <AskForm ask={ask} />
+            <AskForm ask={ask} down={down} />
         </div>
     </div>
 );

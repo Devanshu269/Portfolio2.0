@@ -13,7 +13,7 @@ import CustomCursor from './components/CustomCursor/CustomCursor';
 import KonamiCode from './components/KonamiCode/KonamiCode';
 import Rooftop from './components/Rooftop/Rooftop';
 import AskMe from './components/AskMe/AskMe';
-import { getAnswer } from './components/AskMe/answers';
+import { askJacki } from './components/AskMe/chat';
 import GameMenu from './components/GameMenu/GameMenu';
 import { SCREENS } from './components/GameMenu/screens';
 
@@ -28,6 +28,9 @@ const SECTIONS = {
   recommendations: Recommendations,
   contact: Contact,
 };
+
+// When the AI is down the question box is locked for this long, then visitors can try again
+const RETRY_AFTER = 5 * 60 * 1000;
 
 const HOME_TITLE = '► Devanshu Shekhar | Full Stack Developer';
 
@@ -44,6 +47,7 @@ const readHash = () => window.location.hash.slice(1);
 
 function App() {
   const [loading, setLoading] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [down, setDown] = useState(false);
   const [messages, setMessages] = useState([GREETING]);
   const hash = useSyncExternalStore(subscribeToHash, readHash);
   const Section = Object.hasOwn(SECTIONS, hash) ? SECTIONS[hash] : null;
@@ -59,9 +63,17 @@ function App() {
     (questionBox || panelRef.current).focus({ preventScroll: true });
   }, [hash, loading, Section]);
 
-  const ask = (text) => {
-    setMessages(prev => [...prev, { from: 'visitor', text }, { from: 'bot', text: getAnswer(text) }]);
+  const ask = async (text) => {
+    const id = messages.length + 1; // where the answer goes
+    const questions = [...messages, { from: 'visitor', text }].filter(({ from }) => from === 'visitor').map(m => m.text);
+    setMessages(prev => [...prev, { from: 'visitor', text }, { from: 'bot', thinking: true }]);
     window.location.hash = 'ask';
+    const { answer, down: failed } = await askJacki(questions);
+    if (failed) {
+      setDown(true);
+      setTimeout(() => setDown(false), RETRY_AFTER);
+    }
+    setMessages(prev => prev.with(id, { from: 'bot', text: answer }));
   };
 
   // The tab names the current screen, and pauses the game while the visitor is in another tab
@@ -87,11 +99,11 @@ function App() {
         <div className="game-screen">
           <GameMenu current={hash} />
           <main key={hash} className="game-panel" ref={panelRef} tabIndex={-1}>
-            <Section messages={messages} ask={ask} />
+            <Section messages={messages} ask={ask} down={down} />
           </main>
         </div>
       ) : (
-        <main><Hero ask={ask} /></main>
+        <main><Hero ask={ask} down={down} /></main>
       )}
     </>
   );

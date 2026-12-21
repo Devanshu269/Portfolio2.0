@@ -46,12 +46,12 @@ const Work = () => {
                     title: "Web Developer Intern",
                     period: "May 2020 – June 2020",
                     achievements: [
-                        "Developed a comprehensive gaming platform using <strong>React</strong>, providing gamers with centralized access to game information, news, and purchasing options.",
+                        "Developed a comprehensive gaming platform using <strong>React, PHP and SQL</strong>, providing gamers with centralized access to game information, news, and purchasing options.",
                         "Implemented shopping cart functionality and a dynamic news feed featuring the latest <strong>Esports updates</strong> and game releases.",
                         "Engineered user-friendly interfaces enabling gamers to intuitively compare prices, browse game catalogs, and access both free and premium content.",
                         "Developed a secure <strong>user authentication system</strong> with account management, order tracking, and personalized game recommendations based on user preferences."
                     ],
-                    tags: ["React", "HTML5", "CSS3", "JavaScript", "Authentication"]
+                    tags: ["React", "PHP", "SQL", "JavaScript", "HTML5", "CSS3", "Authentication"]
                 }
             ]
         }
