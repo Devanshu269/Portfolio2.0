@@ -36,14 +36,12 @@ AWARDS (all at Lowe's India)
 - Individual Spot Award, 3 times: for delivering diverse features on time with strong collaboration across development, testing and support.
 
 PROJECTS (Projects screen, each with its source code on GitHub)
-- Job Juggler: his main personal project. A full-stack job application tracker with Kanban pipeline boards, interview scheduling and analytics. React, JavaScript, Java, Spring, SQL. Has a live version.
+- Job Juggler: his main personal project. A full-stack job application tracker with Kanban pipeline boards, interview scheduling, resumes, reminders and analytics, with Google and GitHub sign-in. React, Java, Spring Boot, MySQL. Hardest part: getting email delivered, because the host blocks SMTP, so password resets and reminders go through the Gmail API. Has a live version with a demo mode.
 - Attack On Titan Universe: React app with character details and live data from the anime. React, CSS Modules, REST API, Framer Motion. Has a live version.
-- Jacki, AI Portfolio Assistant: the AI chat on this site. Answers from a fixed set of facts, says so when it does not know, with usage limits, automated tests and backup answers for when the AI is down. React, JavaScript, Cloudflare Workers, AI (Gemma). Try it on the Ask About Me screen.
-- Amazon Style Landing Page: responsive e-commerce page with product grids and interactive elements. HTML5, CSS3. Has a live version.
+- Jacki, AI Portfolio Assistant: the AI chat on this site. Answers from a fixed set of facts, says so when it does not know, with usage limits, automated tests and backup answers for when the AI is down. React, JavaScript, Cloudflare Workers, AI (Gemma). Hardest part: stopping it from making things up. Try it on the Ask About Me screen.
 - Markdown to HTML Converter: converts in real time with a live preview. HTML, CSS, JavaScript. Has a live version.
 - Rock Paper Scissors Game: several game modes, score tracking and animations. HTML, CSS, JavaScript. Has a live version.
-- Task Note App: notes and tasks saved in the browser. React, JavaScript. Source code only.
-- Advanced To-Do Application: to-do lists with categories and progress. JavaScript, CSS. Source code only.
+- Task Note App: notes with Markdown formatting, saved in the browser. HTML, CSS, JavaScript. Source code only.
 
 SKILLS (Skills screen)
 Front end: React, Next.js, Redux, JavaScript, TypeScript, HTML5, CSS3, Tailwind CSS, SASS, micro-frontends.

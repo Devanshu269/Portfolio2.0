@@ -3,8 +3,8 @@ import PlayerSprite from '../PlayerSprite/PlayerSprite';
 import scene from '../../assets/rooftop.png';
 import './Loader.css';
 
-// Text and how long it stays, in step with the 4.4s animation in Loader.css
-const STEPS = [['Loading cartridge...', 1400], ['Loading portfolio...', 1400], ['Ready!', 1600]];
+// Text and how long it stays, in step with the 2.2s animation in Loader.css
+const STEPS = [['Loading cartridge...', 700], ['Loading portfolio...', 700], ['Ready!', 800]];
 
 const Loader = ({ onStart }) => {
     const [step, setStep] = useState(0);

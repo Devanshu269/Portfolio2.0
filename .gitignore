@@ -1,2 +1,2 @@
 .wrangler/
-node_modules/.cache/
+node_modules/

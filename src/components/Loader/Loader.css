@@ -1,7 +1,7 @@
 /* A cartridge goes into the console, the TV turns on, then the camera moves into the TV.
    The picture is the rooftop at 1/zoom size, so it lines up with the real one behind it. */
 .loader {
-    --time: 4.4s;
+    --time: 2.2s;
     --zoom: 2.4;
     --tv-width: calc(100vw / var(--zoom));
     --box: min(74px, 11vh);

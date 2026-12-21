@@ -3,22 +3,37 @@ import './Projects.css';
 
 // Project Images
 import imgAOT from '../../assets/projects/aot_project_1782574504692.webp';
-import imgAmazon from '../../assets/projects/amazon_project_1782574533567.webp';
-import imgNote from '../../assets/projects/note_project_1782574581552.webp';
-import imgTodo from '../../assets/projects/todo_project_1782574593750.webp';
+import imgNote from '../../assets/projects/notes.webp';
 import imgHtmlMarkDown from '../../assets/projects/HtmlMarkDown.webp';
 import imgRockPaperScissorGame from '../../assets/projects/rockPaperScissor.webp';
 import imgJobJuggler from '../../assets/projects/jobJuggler.webp';
 import imgJacki from '../../assets/projects/jacki.webp';
 
+// The first two are the main ones and tell a story. The rest have a short description.
 const PROJECTS = [
     {
         title: "Job Juggler",
-        description: "A full-stack job application tracking platform designed to streamline the job search, featuring Kanban pipeline boards, interview scheduling, and analytics.",
+        story: [
+            ["Problem", "A job search gets scattered across tabs, emails and spreadsheets."],
+            ["What I built", "One place to track it all: a Kanban board, interview rounds, resumes, reminders and analytics, with Google and GitHub sign-in."],
+            ["Hardest part", "Getting email delivered. The host blocks SMTP, so password resets and reminders go through the Gmail API instead."],
+        ],
         image: imgJobJuggler,
-        tags: ["React", "JavaScript", "State Management", "Java", "Spring", "SQL"],
+        tags: ["React", "Java", "Spring Boot", "MySQL"],
         github: "https://github.com/Devanshu269/JobTrackingApplication",
         live: "https://job-tracking-application-frontend.vercel.app/login"
+    },
+    {
+        title: "Jacki, AI Portfolio Assistant",
+        story: [
+            ["Problem", "Recruiters have specific questions, and a resume can't answer back."],
+            ["What I built", "The AI chat on this site, with usage limits, tests and backup answers for when the AI is down."],
+            ["Hardest part", "Stopping it from making things up. It answers only from a fixed set of facts, and says so when it doesn't know."],
+        ],
+        image: imgJacki,
+        tags: ["React", "JavaScript", "Cloudflare Workers", "AI"],
+        github: "https://github.com/Devanshu269/Portfolio2.0/tree/main/worker",
+        chat: true
     },
     {
         title: "Attack On Titan Universe",
@@ -27,22 +42,6 @@ const PROJECTS = [
         tags: ["React", "CSS Modules", "REST API", "Framer Motion"],
         github: "https://github.com/Devanshu269/AttackOfTitan",
         live: "https://devanshu269.github.io/AttackOfTitan/"
-    },
-    {
-        title: "Jacki, AI Portfolio Assistant",
-        description: "The AI chat on this site. It answers from a fixed set of facts and says so when it doesn't know, with usage limits, tests and backup answers for when the AI is down.",
-        image: imgJacki,
-        tags: ["React", "JavaScript", "Cloudflare Workers", "AI"],
-        github: "https://github.com/Devanshu269/Portfolio2.0/tree/main/worker",
-        chat: true
-    },
-    {
-        title: "Amazon Style Landing Page",
-        description: "An e-commerce product landing page mimicking the robust design and structure of Amazon, featuring responsive product grids and interactive UI elements.",
-        image: imgAmazon,
-        tags: ["Frontend", "HTML5", "CSS3", "Responsive Design"],
-        github: "https://github.com/Devanshu269/AmazonStyleProductlandingPage",
-        live: "https://devanshu269.github.io/AmazonStyleProductlandingPage/"
     },
     {
         title: "Markdown to HTML Converter",
@@ -62,18 +61,10 @@ const PROJECTS = [
     },
     {
         title: "Task Note App",
-        description: "A lightweight productivity application for managing notes and tasks, featuring intuitive state management and local storage integration.",
+        description: "A small notes app with Markdown formatting. Notes are saved in the browser, so they are still there next time.",
         image: imgNote,
-        tags: ["React", "JavaScript", "State Management"],
-        github: "https://github.com/Devanshu269/note",
-        live: ""
-    },
-    {
-        title: "Advanced To-Do Application",
-        description: "A robust to-do list manager allowing users to track progress, categorize tasks, and maintain productivity.",
-        image: imgTodo,
-        tags: ["Frontend", "JavaScript", "CSS"],
-        github: "https://github.com/Devanshu269/todo",
+        tags: ["HTML", "CSS", "JavaScript"],
+        github: "https://github.com/Devanshu269/Notes",
         live: ""
     },
 ];
@@ -84,13 +75,17 @@ const Projects = () => (
         <h2 className="section-title">Featured Projects</h2>
 
         <ul className="billboards">
-            {PROJECTS.map(({ title, description, image, tags, github, live, chat }) => (
+            {PROJECTS.map(({ title, story, description, image, tags, github, live, chat }) => (
                 <li key={title} className="billboard rpg-window">
                     <div className="billboard-lamps" aria-hidden="true"><i /><i /><i /></div>
                     <img src={image} alt="" />
                     <div className="billboard-text">
                         <h3>{title}</h3>
-                        <p>{description}</p>
+                        {story ? (
+                            <dl>
+                                {story.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}
+                            </dl>
+                        ) : <p>{description}</p>}
                         <div className="tags">{tags.map(tag => <span key={tag} className="tag">{tag}</span>)}</div>
                         <div className="billboard-links">
                             {chat && <a href="#ask" className="btn" aria-label="Chat with Jacki"><MessageSquare size={20} /> Chat</a>}
