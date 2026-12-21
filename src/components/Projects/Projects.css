@@ -101,7 +101,7 @@
     font-size: 1.35rem;
 }
 
-/* Two main ones, then three small, then two */
+/* Two main ones, then rows of three small ones */
 @media (min-width: 861px) {
     .billboards {
         grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -111,8 +111,7 @@
         grid-column: span 2;
     }
 
-    .billboard:nth-child(-n + 2),
-    .billboard:nth-child(n + 6) {
+    .billboard:nth-child(-n + 2) {
         grid-column: span 3;
     }
 

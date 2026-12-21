@@ -9,21 +9,23 @@
 </div>
 
 ## 📜 LORE & SYNOPSIS
-Welcome to **Portfolio 2.0**, an interactive personal website built like a 16-bit retro arcade game infused with heavy RPG elements and anime aesthetics. Say goodbye to boring static pages and gear up for an immersive web experience designed to showcase my skills, projects, and love for gaming.
+Welcome to **Portfolio 2.0**, my personal website built like a retro pixel art game. It shows my work, projects and skills, and an AI dog called Jacki answers questions about me.
 
 ## ⚔️ QUEST LOG (FEATURES)
-- **Dynamic RPG Themes:** Choose your class (Warrior, Mage, Rogue) to instantly shift the entire site's magic color palette!
-- **The Konami Code (⬆️⬆️⬇️⬇️⬅️➡️⬅️➡️ B A):** Input the classic cheat code on your keyboard to unlock "Hacker Mode" and hack the mainframe!
-- **Postcard Contact Form:** Write a message on a pixel postcard and send it straight to the inbox.
-- **Interactive Custom Cursor:** A pixel arrow that turns into a tapping hand over anything clickable.
-- **Rooftop at Night:** Every page sits in front of the same pixel city, with twinkling stars and windows that switch on and off.
-- **Jacki:** An AI dog that answers questions about Devanshu.
+- **Jacki, the AI dog:** Ask him anything about my work. He answers from a fixed set of facts, and says so when he doesn't know.
+- **Pick a Class:** Warrior, Mage or Rogue changes the colors of the whole site.
+- **Rooftop at Night:** Every screen sits in front of the same pixel city, with twinkling stars and windows that switch on and off.
+- **Cartridge Loading Screen:** A cartridge slides into a console and the TV switches on. You can skip it, and it stays off for visitors who prefer reduced motion.
+- **Arcade Certificates:** Each certificate is an arcade machine you can open.
+- **Postcard Contact Form:** Write a message on a pixel postcard and send it straight to my inbox.
+- **Game Cursor and Sounds:** A pixel arrow that turns into a tapping hand over anything clickable, and optional retro sounds (off by default).
 
 ## 🎒 INVENTORY (TECH STACK)
-- **Engine:** React 19 + Vite
-- **Animation:** Stepped CSS animations, like old sprites
-- **Magic Spells:** EmailJS (for casting messages straight to the inbox)
-- **Styling:** Custom CSS + CSS Variables (Pure vanilla retro vibes, no bloat)
+- **Front end:** React 19 + Vite
+- **Styling:** Plain CSS with CSS variables, and stepped CSS animations like old sprites
+- **AI chat:** Cloudflare Workers + Workers AI (Gemma)
+- **Contact form:** EmailJS ([setup guide](EMAILJS_SETUP.md))
+- **Hosting:** GitHub Pages
 
 ## 🎮 START A NEW GAME (LOCAL SETUP)
 
@@ -44,13 +46,12 @@ npm run dev
 ```
 
 ## 🚀 SAVING TO MEMORY CARD (DEPLOYMENT)
-This project is equipped with an auto-deploy script to send it straight to GitHub Pages.
+[GitHub Actions](.github/workflows/deploy-branches.yml) builds and publishes the site on every push:
 
-To upload your high score to production, simply cast:
-```bash
-npm run deploy
-```
-*Note: Make sure your `base` path in `vite.config.js` is correctly pointing to your repo name for GitHub pages.*
+| Branch | Address |
+|---|---|
+| `main` | [devanshu269.github.io/Portfolio2.0](https://devanshu269.github.io/Portfolio2.0/) |
+| `gamin-anime-version` (preview) | [devanshu269.github.io/Portfolio2.0/gamin-anime-version](https://devanshu269.github.io/Portfolio2.0/gamin-anime-version/) |
 
 ## 🐶 FEEDING JACKI (THE AI CHAT)
 Jacki runs in the cloud, as a Cloudflare Worker in the [`worker`](worker) folder. **Pushing to GitHub does not update him.**

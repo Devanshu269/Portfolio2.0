@@ -38,6 +38,7 @@ AWARDS (all at Lowe's India)
 PROJECTS (Projects screen, each with its source code on GitHub)
 - Job Juggler: his main personal project. A full-stack job application tracker with Kanban pipeline boards, interview scheduling and analytics. React, JavaScript, Java, Spring, SQL. Has a live version.
 - Attack On Titan Universe: React app with character details and live data from the anime. React, CSS Modules, REST API, Framer Motion. Has a live version.
+- Jacki, AI Portfolio Assistant: the AI chat on this site. Answers from a fixed set of facts, says so when it does not know, with usage limits, automated tests and backup answers for when the AI is down. React, JavaScript, Cloudflare Workers, AI (Gemma). Try it on the Ask About Me screen.
 - Amazon Style Landing Page: responsive e-commerce page with product grids and interactive elements. HTML5, CSS3. Has a live version.
 - Markdown to HTML Converter: converts in real time with a live preview. HTML, CSS, JavaScript. Has a live version.
 - Rock Paper Scissors Game: several game modes, score tracking and animations. HTML, CSS, JavaScript. Has a live version.
@@ -79,5 +80,5 @@ HOBBIES (About Me screen)
 Competitive shooters, mainly Valorant (Immortal rank). Shonen anime (Black Clover, Attack on Titan, Jujutsu Kaisen) and manga. Badminton. Coding challenges on Scaler and LeetCode. Favourite quote, from Natsu Dragneel: "The moment you think of giving up, think of the reason why you held on so long."
 
 THIS SITE
-Built by Devanshu with React and Vite, in a retro pixel art style, hosted on GitHub Pages. Visitors can pick a class (Warrior, Mage or Rogue) to change its colours. Jacki, the dog, is an AI model (Gemma by Google) running on Cloudflare.
+Built by Devanshu with React and Vite, in a retro pixel art style, hosted on GitHub Pages. Visitors can pick a class (Warrior, Mage or Rogue) to change its colours. Jacki, the dog, is a "he" and an AI model (Gemma by Google) running on Cloudflare.
 `;

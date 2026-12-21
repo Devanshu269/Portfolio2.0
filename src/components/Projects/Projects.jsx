@@ -1,4 +1,4 @@
-import { Github, ExternalLink } from 'lucide-react';
+import { Github, ExternalLink, MessageSquare } from 'lucide-react';
 import './Projects.css';
 
 // Project Images
@@ -9,6 +9,7 @@ import imgTodo from '../../assets/projects/todo_project_1782574593750.webp';
 import imgHtmlMarkDown from '../../assets/projects/HtmlMarkDown.webp';
 import imgRockPaperScissorGame from '../../assets/projects/rockPaperScissor.webp';
 import imgJobJuggler from '../../assets/projects/jobJuggler.webp';
+import imgJacki from '../../assets/projects/jacki.webp';
 
 const PROJECTS = [
     {
@@ -26,6 +27,14 @@ const PROJECTS = [
         tags: ["React", "CSS Modules", "REST API", "Framer Motion"],
         github: "https://github.com/Devanshu269/AttackOfTitan",
         live: "https://devanshu269.github.io/AttackOfTitan/"
+    },
+    {
+        title: "Jacki, AI Portfolio Assistant",
+        description: "The AI chat on this site. It answers from a fixed set of facts and says so when it doesn't know, with usage limits, tests and backup answers for when the AI is down.",
+        image: imgJacki,
+        tags: ["React", "JavaScript", "Cloudflare Workers", "AI"],
+        github: "https://github.com/Devanshu269/Portfolio2.0/tree/main/worker",
+        chat: true
     },
     {
         title: "Amazon Style Landing Page",
@@ -75,7 +84,7 @@ const Projects = () => (
         <h2 className="section-title">Featured Projects</h2>
 
         <ul className="billboards">
-            {PROJECTS.map(({ title, description, image, tags, github, live }) => (
+            {PROJECTS.map(({ title, description, image, tags, github, live, chat }) => (
                 <li key={title} className="billboard rpg-window">
                     <div className="billboard-lamps" aria-hidden="true"><i /><i /><i /></div>
                     <img src={image} alt="" />
@@ -84,6 +93,7 @@ const Projects = () => (
                         <p>{description}</p>
                         <div className="tags">{tags.map(tag => <span key={tag} className="tag">{tag}</span>)}</div>
                         <div className="billboard-links">
+                            {chat && <a href="#ask" className="btn" aria-label="Chat with Jacki"><MessageSquare size={20} /> Chat</a>}
                             {live && (
                                 <a href={live} target="_blank" rel="noreferrer" className="btn" aria-label={`Play ${title}`}>
                                     <ExternalLink size={20} /> Play
