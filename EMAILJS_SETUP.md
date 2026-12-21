@@ -15,19 +15,19 @@ To enable email functionality in your portfolio contact form, follow these steps
 
 ## 3. Create Email Template
 1. Go to Email Templates in your dashboard
-2. Create a new template
+2. Create a new template. In **To Email** type your own address (never `{{to_email}}`, or anyone could send mail from your account), and in **Reply To** put `{{email}}`
 3. Use this template structure:
 
 **Template ID:** Copy this ID for your code
 
-**Subject:** New message from {{from_name}} via Portfolio
+**Subject:** New message from {{name}} via Portfolio
 
 **Content:**
 ```
 You have received a new message from your portfolio contact form:
 
-Name: {{from_name}}
-Email: {{from_email}}
+Name: {{name}}
+Email: {{email}}
 Message: {{message}}
 
 ---
@@ -50,10 +50,9 @@ const response = await emailjs.send(
     'YOUR_SERVICE_ID', // Replace with your service ID
     'YOUR_TEMPLATE_ID', // Replace with your template ID
     {
-        from_name: formData.name,
-        from_email: formData.email,
-        message: formData.message,
-        to_email: 'devanshu.shekhar2@gmail.com' // Your email
+        name: formData.name,
+        email: formData.email,
+        message: formData.message
     }
 );
 ```

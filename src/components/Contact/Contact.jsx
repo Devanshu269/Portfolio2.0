@@ -30,9 +30,8 @@ const Contact = () => {
         // Check if all fields are filled
         if (formData.name.trim() && formData.email.trim() && formData.message.trim()) {
             try {
-                // Initialize EmailJS with your public key
-                // Get your public key from: https://dashboard.emailjs.com/admin/account
-                emailjs.init("ISIBtK7dnMFb9_z2a"); // REPLACE THIS
+                // A public key, safe to show. Who receives the mail is set in the EmailJS template, never here.
+                emailjs.init("ISIBtK7dnMFb9_z2a");
 
                 // Send email using EmailJS
                 const response = await emailjs.send(
@@ -41,8 +40,7 @@ const Contact = () => {
                     {
                         name: formData.name,
                         email: formData.email,
-                        message: formData.message,
-                        to_email: 'devanshu.shekhar2@gmail.com' // This should be YOUR email
+                        message: formData.message
                     }
                 );
 
