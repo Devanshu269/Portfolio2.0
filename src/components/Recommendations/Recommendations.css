@@ -1,215 +1,128 @@
-.recommendations-section {
-    padding: var(--section-padding);
-    position: relative;
+.fighter {
+    display: grid;
+    grid-template: auto 1fr / auto minmax(0, 1fr);
+    gap: 10px 24px;
+    padding: 18px;
 }
 
-.carousel-container {
-    display: flex;
-    align-items: center;
-    position: relative;
-    max-width: 1200px;
-    margin: 0 auto;
-    width: 100%;
-}
-
-.carousel-viewport {
-    flex: 1;
-    overflow: hidden;
-    position: relative;
-    height: 700px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-}
-
-.carousel-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: var(--bg-primary);
-    border: 4px solid #fff;
-    color: var(--primary);
-    width: 50px;
-    height: 50px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    transition: none; /* Blocky */
-    z-index: 20;
-    box-shadow: 4px 4px 0px rgba(0,0,0,1);
-}
-
-.prev-btn {
-    left: 10px;
-}
-
-.next-btn {
-    right: 10px;
-}
-
-.carousel-btn:hover {
-    background: var(--primary-alt);
-    color: #000;
-    border-color: #000;
-    transform: translateY(-50%) translate(2px, 2px);
-    box-shadow: 2px 2px 0px rgba(0,0,0,1);
-}
-
-.carousel-dots {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin-top: 30px;
-}
-
-.carousel-dot {
-    width: 15px;
-    height: 15px;
-    background: var(--bg-surface);
-    border: 2px solid #fff;
-    cursor: pointer;
-    transition: none;
-}
-
-.carousel-dot.active {
-    background: var(--primary-alt);
-    box-shadow: 2px 2px 0px rgba(0,0,0,1);
-}
-
-.testimonial-card {
-    position: absolute;
-    width: 100%;
-    max-width: 700px; /* Made wider */
-    height: auto;
-    min-height: 400px;
-    padding: 40px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: var(--bg-surface);
-    border: 4px solid #fff;
-    box-shadow: 8px 8px 0px rgba(0,0,0,1);
-    transition: none;
-}
-
-/* Little triangle on dialogue box */
-.testimonial-card::before {
-    content: '';
-    position: absolute;
-    bottom: -20px;
-    left: 40px;
-    border-width: 16px 10px 0 10px;
-    border-style: solid;
-    border-color: #fff transparent transparent transparent;
-}
-
-.active-card {
-    border-color: var(--primary-alt);
-}
-
-.active-card::before {
-    border-color: var(--primary-alt) transparent transparent transparent;
-}
-
-.quote-icon {
-    color: var(--primary);
-    margin-bottom: 20px;
-}
-
-.testimonial-content {
-    font-family: 'VT323', monospace;
-    font-size: 1.4rem;
-    color: var(--text-primary);
-    line-height: 1.6;
-    margin-bottom: 30px;
-}
-
-.testimonial-footer {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    border-top: 2px dashed var(--divider);
-    padding-top: 20px;
-}
-
-.author-avatar {
-    width: 60px;
-    height: 60px;
-    background: var(--bg-primary);
-    border: 4px solid var(--primary);
-    box-shadow: 4px 4px 0px rgba(0,0,0,1);
-    overflow: hidden;
-}
-
-.author-avatar img {
-    width: 100%;
-    height: 100%;
+.fighter img {
+    grid-row: span 2;
+    width: 200px;
+    aspect-ratio: 1;
     object-fit: cover;
+    background: #26415f;
+    border: 4px solid var(--primary-alt);
+    animation: rise 0.25s steps(4);
 }
 
-.author-info h4 {
-    font-family: 'Press Start 2P', monospace;
-    font-size: 1rem;
-    color: var(--text-primary);
-    margin: 0 0 5px 0;
-    line-height: 1.4;
+.fighter h3 {
+    font-size: 1.15rem;
+    line-height: 1.5;
+    color: var(--primary-alt);
 }
 
-.author-info span {
-    font-family: 'VT323', monospace;
-    font-size: 1.2rem;
-    color: var(--text-secondary);
+.fighter p {
+    line-height: 1.2;
+    color: var(--muted);
 }
 
-/* Custom Scrollbar for testimonial */
-.testimonial-card::-webkit-scrollbar {
-    width: 12px;
+.fighter .fighter-line {
+    align-self: center;
+    font-size: 2.2rem;
+    line-height: 1.15;
+    color: var(--cream);
+    text-wrap: balance;
 }
 
-.testimonial-card::-webkit-scrollbar-track {
-    background: var(--bg-primary);
-    border-left: 2px solid var(--divider);
+.roster {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 88px));
+    justify-content: center;
+    gap: 14px;
+    margin: 14px 0 10px;
 }
 
-.testimonial-card::-webkit-scrollbar-thumb {
-    background: var(--primary);
-    border: 2px solid #fff;
+.roster img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: #26415f;
+    border: 4px solid var(--line);
+    filter: brightness(0.6);
 }
 
-@media (max-width: 768px) {
-    .testimonial-card {
-        padding: 20px;
-        width: 85%;
-        max-width: none;
-        min-height: 400px;
-    }
-    
-    .testimonial-content {
-        font-size: 1rem;
-        margin-bottom: 20px;
-    }
-    
-    .author-info h4 {
-        font-size: 0.8rem;
+.roster button:is(:hover, [aria-pressed='true']) img {
+    border-color: var(--primary-alt);
+    filter: none;
+}
+
+.roster [aria-pressed='true'] {
+    translate: 0 -6px;
+}
+
+.fighter-quote {
+    padding: 14px 20px;
+    font-size: 1.5rem;
+    line-height: 1.28;
+}
+
+@media (min-width: 1200px) and (max-height: 760px) {
+    .fighter {
+        padding: 12px;
     }
 
-    .carousel-btn {
-        width: 35px;
-        height: 35px;
-        background: var(--bg-surface);
+    .fighter img {
+        width: 140px;
     }
 
-    .prev-btn {
-        left: 5px;
+    .fighter .fighter-line {
+        font-size: 1.9rem;
     }
 
-    .next-btn {
-        right: 5px;
+    .roster {
+        grid-template-columns: repeat(7, 64px);
+        margin: 14px 0 12px;
     }
-    
-    .carousel-viewport {
-        height: 900px;
+
+    .fighter-quote {
+        padding: 10px 16px;
+        font-size: 1.4rem;
+        line-height: 1.2;
+    }
+}
+
+@media (max-width: 860px) {
+    .fighter {
+        gap: 10px 14px;
+        padding: 12px;
+    }
+
+    .fighter img {
+        grid-row: auto;
+        width: 96px;
+    }
+
+    .fighter > div {
+        align-self: center;
+    }
+
+    .fighter h3 {
+        font-size: 0.9rem;
+    }
+
+    .fighter .fighter-line {
+        grid-column: 1 / -1;
+        min-height: 4.6em; /* the longest line, so the faces below stay put */
+        font-size: 1.7rem;
+    }
+
+    .roster {
+        gap: 6px;
+        margin: 16px 0 12px;
+    }
+
+    .roster img {
+        border-width: 3px;
     }
 }

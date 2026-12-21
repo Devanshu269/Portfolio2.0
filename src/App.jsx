@@ -1,7 +1,5 @@
-import { useState, useEffect } from 'react';
-import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
+import { useState, useEffect, useRef, useSyncExternalStore } from 'react';
 import Loader from './components/Loader/Loader';
-import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
 import About from './components/About/About';
 import Education from './components/Education/Education';
@@ -11,138 +9,103 @@ import Certificates from './components/Certificates/Certificates';
 import Projects from './components/Projects/Projects';
 import Recommendations from './components/Recommendations/Recommendations';
 import Contact from './components/Contact/Contact';
-import Footer from './components/Footer/Footer';
 import CustomCursor from './components/CustomCursor/CustomCursor';
-import StickySocial from './components/StickySocial/StickySocial';
-
-// ── Game Features ──────────────────────────────────────────
-import MarioPet from './components/MarioPet/MarioPet';
 import KonamiCode from './components/KonamiCode/KonamiCode';
-import CoinProgress from './components/CoinProgress/CoinProgress';
-import WarpPipe from './components/WarpPipe/WarpPipe';
-import StageBanner from './components/StageBanner/StageBanner';
-import CursorTrail from './components/CursorTrail/CursorTrail';
-import QuestionBlock from './components/QuestionBlock/QuestionBlock';
-import Starfield from './components/Starfield/Starfield';
-import ScrollXPBar from './components/ScrollXPBar/ScrollXPBar';
-import BackgroundSprites from './components/BackgroundSprites/BackgroundSprites';
-import SpeedLines from './components/SpeedLines/SpeedLines';
-import DamageNumbers from './components/DamageNumbers/DamageNumbers';
-import { useAudio } from './context/AudioContext';
+import Rooftop from './components/Rooftop/Rooftop';
+import AskMe from './components/AskMe/AskMe';
+import { askJacki } from './components/AskMe/chat';
+import GameMenu from './components/GameMenu/GameMenu';
+import { SCREENS } from './components/GameMenu/screens';
 
-import './App.css';
+const SECTIONS = {
+  ask: AskMe,
+  about: About,
+  work: Work,
+  projects: Projects,
+  skills: Skills,
+  education: Education,
+  certificates: Certificates,
+  recommendations: Recommendations,
+  contact: Contact,
+};
+
+// When the AI is down the question box is locked for this long, then visitors can try again
+const RETRY_AFTER = 5 * 60 * 1000;
+
+const HOME_TITLE = '► Devanshu Shekhar | Full Stack Developer';
+
+const GREETING = {
+  from: 'bot',
+  text: "Hey! I'm Jacki, Devanshu's sidekick. Ask me about his work, projects or skills.",
+};
+
+const subscribeToHash = (onChange) => {
+  window.addEventListener('hashchange', onChange);
+  return () => window.removeEventListener('hashchange', onChange);
+};
+const readHash = () => window.location.hash.slice(1);
 
 function App() {
-  const [hasStarted, setHasStarted] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const { playSfx } = useAudio();
+  const [loading, setLoading] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [down, setDown] = useState(false);
+  const [messages, setMessages] = useState([GREETING]);
+  const hash = useSyncExternalStore(subscribeToHash, readHash);
+  const Section = Object.hasOwn(SECTIONS, hash) ? SECTIONS[hash] : null;
+  const panelRef = useRef(null);
 
-  // Global hover sound effect
+  // Each screen starts at its top, with keyboard focus inside it
   useEffect(() => {
-    if (!hasStarted) return;
-    const handleMouseOver = (e) => {
-      if (e.target.closest('button, a, .project-card, .cert-card, .edu-item')) {
-        playSfx('hover');
-      }
-    };
-    document.addEventListener('mouseover', handleMouseOver);
-    return () => document.removeEventListener('mouseover', handleMouseOver);
-  }, [hasStarted, playSfx]);
+    if (loading) return;
+    window.scrollTo(0, 0);
+    if (!Section) return;
+    // Touch screens skip the question box: focusing it would open the keyboard over the answer
+    const questionBox = matchMedia('(pointer: fine)').matches && panelRef.current.querySelector('.ask-form input');
+    (questionBox || panelRef.current).focus({ preventScroll: true });
+  }, [hash, loading, Section]);
 
-  // Dynamic Tab Marquee
-  useEffect(() => {
-    let intervalId;
-    let titleText = "[ LEVEL 1 ] Devanshu's Portfolio... ";
-    
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        clearInterval(intervalId);
-        document.title = "⚠️ PLAYER 1 HAS LEFT...";
-      } else {
-        document.title = titleText;
-        intervalId = setInterval(() => {
-          titleText = titleText.substring(1) + titleText[0];
-          document.title = titleText;
-        }, 300);
-      }
-    };
-
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-    // Start marquee initially if not hidden
-    if (!document.hidden) {
-      intervalId = setInterval(() => {
-        titleText = titleText.substring(1) + titleText[0];
-        document.title = titleText;
-      }, 300);
+  const ask = async (text) => {
+    const id = messages.length + 1; // where the answer goes
+    const questions = [...messages, { from: 'visitor', text }].filter(({ from }) => from === 'visitor').map(m => m.text);
+    setMessages(prev => [...prev, { from: 'visitor', text }, { from: 'bot', thinking: true }]);
+    window.location.hash = 'ask';
+    const { answer, down: failed } = await askJacki(questions);
+    if (failed) {
+      setDown(true);
+      setTimeout(() => setDown(false), RETRY_AFTER);
     }
+    setMessages(prev => prev.with(id, { from: 'bot', text: answer }));
+  };
 
-    return () => {
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-      clearInterval(intervalId);
+  // The tab names the current screen, and pauses the game while the visitor is in another tab
+  const screen = SCREENS.find(({ id }) => id === hash)?.label;
+  useEffect(() => {
+    const showTitle = () => {
+      if (document.hidden) document.title = '❚❚ Paused | Devanshu Shekhar';
+      else document.title = screen ? `► ${screen} | Devanshu Shekhar` : HOME_TITLE;
     };
-  }, []);
-
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001,
-  });
-
-  // The loader now hides itself via the onStart callback.
+    showTitle();
+    document.addEventListener('visibilitychange', showTitle);
+    return () => document.removeEventListener('visibilitychange', showTitle);
+  }, [screen]);
 
   return (
-    <div className="app-wrapper">
-      {/* ── Always-on overlays ── */}
+    <>
       <CustomCursor />
-      <CursorTrail />
       <KonamiCode />
-      <SpeedLines />
-      <DamageNumbers />
-
-      {/* ── Scroll progress bar (red) ── */}
-      <motion.div className="progress-bar" style={{ scaleX }} />
-
-      <AnimatePresence mode="wait">
-        {loading ? (
-          <Loader key="loader" onStart={() => setLoading(false)} />
-        ) : (
-          <motion.main
-            key="main-content"
-            className="main-content"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
-          >
-            <Starfield />
-            <ScrollXPBar />
-            <BackgroundSprites />
-            {/* ── Game HUD elements ── */}
-            <CoinProgress />
-            <StageBanner />
-            <WarpPipe />
-            <QuestionBlock />
-            <MarioPet />
-
-            {/* ── Site nav & social ── */}
-            <Navbar />
-            <StickySocial />
-
-            {/* ── Page sections ── */}
-            <Hero />
-            <About />
-            <Work />
-            <Projects />
-            <Skills />
-            <Education />
-            <Certificates />
-            <Recommendations />
-            <Contact />
-            <Footer />
-          </motion.main>
-        )}
-      </AnimatePresence>
-    </div>
+      <Rooftop />
+      {loading ? (
+        <Loader onStart={() => setLoading(false)} />
+      ) : Section ? (
+        <div className="game-screen">
+          <GameMenu current={hash} />
+          <main key={hash} className="game-panel" ref={panelRef} tabIndex={-1}>
+            <Section messages={messages} ask={ask} down={down} />
+          </main>
+        </div>
+      ) : (
+        <main><Hero ask={ask} down={down} /></main>
+      )}
+    </>
   );
 }
 

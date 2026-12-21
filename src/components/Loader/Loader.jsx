@@ -1,93 +1,44 @@
-import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
-import { useAudio } from '../../context/AudioContext';
-import { useAchievements } from '../../context/AchievementContext';
+import PlayerSprite from '../PlayerSprite/PlayerSprite';
+import scene from '../../assets/rooftop.png';
 import './Loader.css';
 
+// Text and how long it stays, in step with the 4.4s animation in Loader.css
+const STEPS = [['Loading cartridge...', 1400], ['Loading portfolio...', 1400], ['Ready!', 1600]];
+
 const Loader = ({ onStart }) => {
-    const { playSfx, initAudio, setIsMuted } = useAudio();
-    const { unlockAchievement } = useAchievements();
-    const [progress, setProgress] = useState(0);
-    const [status, setStatus] = useState("GENERATING WORLD...");
-    const [phase, setPhase] = useState('loading'); // 'loading' | 'ready'
+    const [step, setStep] = useState(0);
 
     useEffect(() => {
-        const statuses = [
-            "GENERATING WORLD...",
-            "SPAWNING NPCs...",
-            "COMPILING QUESTS...",
-            "EQUIPPING GEAR...",
-            "STARTING GAME..."
-        ];
+        const timer = setTimeout(() => {
+            if (step < STEPS.length - 1) return setStep(step + 1);
+            onStart();
+        }, STEPS[step][1]);
+        return () => clearTimeout(timer);
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- onStart changes every render
+    }, [step]);
 
-        const interval = setInterval(() => {
-            setProgress(prev => {
-                const next = prev + Math.floor(Math.random() * 12) + 2;
-                if (next >= 100) {
-                    clearInterval(interval);
-                    setStatus("STARTING GAME...");
-                    setPhase('ready');
-                    
-                    setTimeout(() => {
-                        unlockAchievement('first_blood');
-                        if (onStart) onStart();
-                    }, 1200);
-
-                    return 100;
-                }
-
-                if (next > 80) setStatus(statuses[3]);
-                else if (next > 50) setStatus(statuses[2]);
-                else if (next > 20) setStatus(statuses[1]);
-
-                return next;
-            });
-        }, 300);
-
-        return () => clearInterval(interval);
-    }, []);
-
+    // A tap anywhere skips it. The button is there for keyboards and screen readers.
     return (
-        <AnimatePresence>
-            {phase !== 'done' && (
-                <motion.div
-                    className="rpg-loader-wrapper"
-                    initial={{ opacity: 1 }}
-                    exit={{
-                        opacity: 0,
-                        transition: { duration: 0.8 }
-                    }}
-                >
-                    <div className="rpg-container">
-                        {/* 8-bit Heart Icon or Logo Placeholder */}
-                        <div className={`rpg-icon ${phase === 'ready' ? 'rpg-pulse' : ''}`}>
-                            <div className="pixel-heart"></div>
-                        </div>
-
-                        {phase === 'ready' ? (
-                            <h2 className="rpg-status-text rpg-blink" style={{ color: 'var(--accent-gold)' }}>
-                                STARTING GAME...
-                            </h2>
-                        ) : (
-                            <h2 className="rpg-status-text">
-                                {status}
-                            </h2>
-                        )}
-
-                        <div className="rpg-progress-container">
-                            <div
-                                className="rpg-progress-bar"
-                                style={{ width: `${progress}%` }}
-                            ></div>
-                        </div>
-
-                        <div className="rpg-percentage">
-                            LVL {Math.floor(progress / 10)} - {progress}%
-                        </div>
+        <div className="loader" onClick={onStart}>
+            <div className="loader-room">
+                <div className="loader-tv" aria-hidden="true">
+                    <div>
+                        <img src={scene} alt="" />
+                        <p>Devanshu Shekhar</p>
                     </div>
-                </motion.div>
-            )}
-        </AnimatePresence>
+                </div>
+                <div className="loader-slot" aria-hidden="true">
+                    <div className="loader-cartridge"><PlayerSprite face /></div>
+                </div>
+                <div className="loader-console">
+                    <div className="loader-box" aria-hidden="true" />
+                    <p role="status">{STEPS[step][0]}</p>
+                    <div className="loader-track" aria-hidden="true"><div /></div>
+                </div>
+            </div>
+            <button type="button" className="btn loader-skip">Skip ►</button>
+        </div>
     );
 };
 

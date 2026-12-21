@@ -1,0 +1,37 @@
+.social-links {
+    display: flex;
+}
+
+.social-links > * {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    color: var(--cream);
+}
+
+.social-links > :hover {
+    color: var(--ink);
+    background: var(--primary-alt);
+}
+
+/* Name under the icon */
+@media (hover: hover) {
+    .social-links > :is(:hover, :focus-visible)::after {
+        content: attr(aria-label);
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 50%;
+        z-index: 20;
+        translate: -50%;
+        padding: 2px 10px;
+        font-size: 1.3rem;
+        line-height: 1.2;
+        white-space: nowrap;
+        color: var(--cream);
+        background: var(--ink);
+        border: 3px solid var(--primary-alt);
+        pointer-events: none;
+    }
+}

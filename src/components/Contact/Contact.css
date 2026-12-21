@@ -1,349 +1,146 @@
-.contact-section {
-    padding: 120px 0;
+.contact {
     position: relative;
 }
 
-/* Battle Arena Layout */
-.battle-arena {
+/* Two halves like a real postcard, with an airmail stripe in the class colours on top */
+.postcard {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    padding: 38px 28px 26px;
+}
+
+.postcard::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 12px;
+    background: repeating-linear-gradient(90deg, var(--primary) 0 28px, transparent 28px 42px, var(--primary-alt) 42px 70px, transparent 70px 84px);
+}
+
+.postcard-message {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 60px;
-    margin-top: -50px;
-    max-width: 1200px;
-    margin-left: auto;
-    margin-right: auto;
-    width: 100%;
+    padding-right: 28px;
+    border-right: 4px dashed var(--line);
 }
 
-/* Boss Area */
-.boss-sprite-container {
+.postcard-address {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 30px;
+    padding-left: 28px;
 }
 
-.boss-sprite {
-    font-size: 100px;
-    line-height: 1;
-    filter: drop-shadow(0 0 20px rgba(251, 192, 45, 0.4));
-}
-
-.boss-info {
-    background: rgba(0, 0, 0, 0.9);
-    border: 3px solid #555;
-    padding: 15px 30px;
-    border-radius: 4px;
-    text-align: center;
-    min-width: 300px;
-    margin-top: 20px;
-}
-
-.boss-name {
-    font-family: 'Press Start 2P', monospace;
-    font-size: 14px;
-    color: var(--primary-alt);
-    display: block;
-    margin-bottom: 12px;
-}
-
-.boss-hp {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.hp-label {
-    font-family: 'Press Start 2P', monospace;
-    font-size: 12px;
-    color: #FFF;
-}
-
-.hp-bar-container {
-    flex-grow: 1;
-    height: 16px;
-    background: #222;
-    border: 2px solid #000;
-}
-
-.hp-bar.boss-health {
-    height: 100%;
-    width: 100%;
-    background: linear-gradient(90deg, #F00, #F57F17);
-    transition: width 0.5s ease-out;
-}
-
-/* Battle UI Box */
-.battle-ui-wrapper {
-    display: flex;
-    width: 100%;
-    gap: 40px;
-    align-items: stretch;
-}
-
-.battle-stats {
-    flex: 0 0 300px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding: 40px;
-}
-
-.player-name {
-    font-family: 'Press Start 2P', monospace;
-    font-size: 16px;
-    color: #FFF;
-    margin: 0 0 20px 0;
-    text-align: center;
-    border-bottom: 2px dashed #444;
-    padding-bottom: 15px;
-}
-
-.stat-row {
-    display: flex;
-    justify-content: space-between;
-    font-family: 'VT323', monospace;
-    font-size: 1.8rem;
-}
-
-.stat-label {
-    color: var(--primary-alt);
-}
-
-.stat-val {
-    color: #FFF;
-}
-
-.mt-3 {
-    margin-top: 25px;
-}
-
-/* Battle Action Menu */
-.battle-action-menu {
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-    padding: 40px;
-}
-
-.form-group-inline {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.form-group-inline label {
-    font-family: 'Press Start 2P', monospace;
-    font-size: 10px;
-    color: #FFF;
-    min-width: 180px;
-}
-
-.form-group-block label {
-    display: block;
-    font-family: 'Press Start 2P', monospace;
-    font-size: 10px;
-    color: #FFF;
+.postcard-stamp {
+    align-self: flex-end;
     margin-bottom: 10px;
+    padding: 6px;
+    background: #26415f;
+    border: 4px dashed var(--primary-alt);
 }
 
-.battle-input {
-    flex-grow: 1;
-    background: rgba(0, 0, 0, 0.5);
-    border: 2px solid #444;
-    color: #FFF;
-    font-family: 'VT323', monospace;
-    font-size: 1.4rem;
-    padding: 8px 12px;
-    transition: border-color 0.2s;
-    outline: none;
-    width: 100%;
+.postcard-stamp svg {
+    display: block;
+    width: 72px;
+    height: 76px;
 }
 
-.battle-input:focus {
-    border-color: var(--primary-alt);
-    background: rgba(0, 0, 0, 0.8);
-}
-
-.battle-commands {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 10px;
-}
-
-.command-btn {
-    background: transparent;
-    border: none;
-    color: var(--primary);
-    font-family: 'Press Start 2P', monospace;
-    font-size: 14px;
-    cursor: pointer;
-    transition: color 0.2s, transform 0.1s;
-    padding: 10px;
-}
-
-.command-btn:hover:not(:disabled) {
+.postcard label {
+    line-height: 1.3;
     color: var(--primary-alt);
-    transform: scale(1.05);
 }
 
-.command-btn:disabled {
-    color: #555;
-    cursor: not-allowed;
+.postcard :is(input, textarea) {
+    width: 100%;
+    margin-bottom: 18px;
+    padding: 8px 4px;
+    font: inherit;
+    line-height: 1.4;
+    color: #fff;
+    background: transparent;
+    border: 0;
+    border-bottom: 3px dashed var(--muted);
+    border-radius: 0;
 }
 
-.battle-status-msg {
-    font-family: 'Press Start 2P', monospace;
-    font-size: 10px;
-    text-align: center;
-    padding: 10px;
-    margin-top: 5px;
+/* Ruled lines to write on */
+.postcard textarea {
+    flex: 1;
+    margin: 0;
+    padding-top: 0;
+    line-height: 38px;
+    resize: none;
+    background: repeating-linear-gradient(transparent 0 35px, var(--line) 35px 38px) local;
+    border-bottom: 0;
 }
 
-.battle-status-msg.success {
-    color: #00FF00;
+.postcard ::placeholder {
+    color: var(--muted);
 }
 
-.battle-status-msg.error {
-    color: #FF0000;
+.postcard .btn {
+    margin-top: auto;
 }
 
-@media (max-width: 768px) {
-    .battle-ui-wrapper {
-        flex-direction: column;
-    }
-
-    .form-group-inline {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-    }
-
-    .form-group-inline label {
-        min-width: auto;
-    }
+.postcard [role='status']:not(:empty) {
+    margin-top: 10px;
+    line-height: 1.2;
 }
 
-/* ── STAGE CLEARED OVERLAY ── */
-.victory-overlay {
+.victory {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.95);
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    border-radius: 12px;
-    animation: fadeInOverlay 0.5s ease forwards;
-}
-
-@keyframes fadeInOverlay {
-    from {
-        opacity: 0;
-        backdrop-filter: blur(0);
-    }
-
-    to {
-        opacity: 1;
-        backdrop-filter: blur(10px);
-    }
-}
-
-.victory-content {
-    text-align: center;
-    animation: slideUpContent 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 18px;
     padding: 20px;
+    text-align: center;
+    background: var(--card);
+    border: 4px solid var(--line);
+    animation: rise 0.4s steps(5);
 }
 
-@keyframes slideUpContent {
-    from {
-        transform: translateY(40px) scale(0.9);
-        opacity: 0;
+.victory h3 {
+    font-size: clamp(1.3rem, 4vw, 2.2rem);
+    color: var(--cream);
+    text-shadow: 4px 4px 0 #000;
+}
+
+@media (max-width: 860px) {
+    .postcard {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 30px 14px 16px;
     }
 
-    to {
-        transform: translateY(0) scale(1);
-        opacity: 1;
-    }
-}
-
-.victory-title {
-    font-family: 'Press Start 2P', monospace;
-    font-size: 1.5rem;
-    color: #FBC02D;
-    text-shadow: 4px 4px 0 #D32F2F;
-    margin-bottom: 20px;
-    letter-spacing: 2px;
-    animation: pulseTitle 2s infinite;
-}
-
-@keyframes pulseTitle {
-
-    0%,
-    100% {
-        transform: scale(1);
+    .postcard-message {
+        padding: 0 0 14px;
+        border-right: 0;
+        border-bottom: 4px dashed var(--line);
     }
 
-    50% {
-        transform: scale(1.05);
+    .postcard-message label {
+        min-height: 72px;
     }
-}
 
-.victory-score {
-    font-family: 'VT323', monospace;
-    font-size: 2.5rem;
-    color: #4CAF50;
-    margin-bottom: 20px;
-    text-shadow: 2px 2px 0 #000;
-}
+    .postcard textarea {
+        min-height: 190px;
+    }
 
-.victory-msg {
-    font-family: 'VT323', monospace;
-    font-size: 1.2rem;
-    color: #ddd;
-    margin-bottom: 30px;
-    line-height: 1.4;
-    max-width: 300px;
-    margin-left: auto;
-    margin-right: auto;
-}
+    .postcard-address {
+        padding: 14px 0 0;
+    }
 
-.victory-btn {
-    font-family: 'Press Start 2P', monospace;
-    font-size: 0.8rem;
-    background: transparent;
-    color: #fff;
-    border: 2px solid #fff;
-    padding: 12px 24px;
-    cursor: pointer;
-    box-shadow: 4px 4px 0 #D32F2F;
-    transition: all 0.2s;
-}
+    .postcard-stamp {
+        position: absolute;
+        top: 24px;
+        right: 14px;
+        margin: 0;
+        padding: 4px;
+    }
 
-.victory-btn:hover {
-    background: #D32F2F;
-    box-shadow: 6px 6px 0 #000;
-    transform: translate(-2px, -2px);
-}
-
-.victory-btn:active {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 #000;
-}
-
-/* Boss Defeated Animation */
-.boss-sprite.defeated {
-    animation: bossDeath 1s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
-}
-
-@keyframes bossDeath {
-    0% { transform: scale(1) translateX(0); filter: brightness(1) drop-shadow(0 0 10px #FF0000); }
-    20% { transform: scale(1.1) translateX(-5px); filter: brightness(2) drop-shadow(0 0 20px #FF0000); opacity: 1; }
-    40% { transform: scale(1.1) translateX(5px); filter: brightness(3); opacity: 0.8; }
-    60% { transform: scale(1.1) translateX(-5px); filter: brightness(5) blur(2px); opacity: 0.6; }
-    80% { transform: scale(0.9) translateX(5px) rotate(-15deg); filter: blur(5px); opacity: 0.3; }
-    100% { transform: scale(0) rotate(-45deg); filter: blur(10px); opacity: 0; display: none; }
+    .postcard-stamp svg {
+        width: 48px;
+        height: 51px;
+    }
 }

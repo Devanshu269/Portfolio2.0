@@ -1,0 +1,18 @@
+/* Bobs, pants and flashes his antenna, all on the same beat */
+.dog {
+    animation: bounce 1.2s steps(1) infinite;
+}
+
+.dog-pant,
+.dog-antenna {
+    opacity: 0;
+    animation: dog-show 0.6s steps(1) infinite;
+}
+
+.dog-antenna {
+    animation-duration: 1.2s;
+}
+
+@keyframes dog-show {
+    50% { opacity: 1; }
+}

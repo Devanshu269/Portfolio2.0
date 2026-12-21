@@ -1,0 +1,40 @@
+.class-picker {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    text-align: center;
+    background: var(--ink);
+    border: 3px solid var(--primary);
+}
+
+.class-picker p {
+    grid-column: 1 / -1;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.625rem;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--primary-alt);
+}
+
+.class-picker button {
+    min-height: 34px;
+    padding: 0 8px;
+    font-size: 1.25rem;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 2px solid var(--line);
+}
+
+.class-picker button:hover {
+    color: #fff;
+    border-color: var(--cream);
+}
+
+.class-picker button[aria-pressed='true'] {
+    color: #fff;
+    background: var(--primary);
+    border-color: var(--cream);
+}

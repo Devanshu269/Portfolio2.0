@@ -1,28 +1,73 @@
-.pixel-cursor-container {
+/* Native cursor images: the system draws them, so they never trail the mouse */
+@media (pointer: fine) {
+    * {
+        cursor: url('../../assets/cursors/arrow.png') 0 0, auto;
+        cursor: image-set(url('../../assets/cursors/arrow.png') 1x, url('../../assets/cursors/arrow@2x.png') 2x) 0 0, auto;
+    }
+
+    :is(a, button, .boss-enemy-container),
+    :is(a, button, .boss-enemy-container) * {
+        cursor: url('../../assets/cursors/hand.png') 9 0, pointer;
+        cursor: image-set(url('../../assets/cursors/hand.png') 1x, url('../../assets/cursors/hand@2x.png') 2x) 9 0, pointer;
+    }
+
+    input,
+    textarea {
+        cursor: text;
+    }
+
+    button:disabled {
+        cursor: not-allowed;
+    }
+}
+
+.hand-cursor,
+.cursor-spark {
     position: fixed;
     top: 0;
     left: 0;
+    z-index: 1000000;
     pointer-events: none;
-    z-index: 999999;
-    /* Blocky movement */
-    transition: none;
-    display: flex;
-    justify-content: center;
-    align-items: center;
 }
 
-@media (pointer: fine) {
-    * {
-        cursor: none !important;
+.hand-cursor {
+    visibility: hidden;
+    will-change: translate;
+}
+
+.hand-cursor.visible {
+    visibility: visible;
+}
+
+.hand-cursor img {
+    display: block;
+    width: 28px;
+    height: 32px;
+    margin-left: -9px; /* fingertip on the pointer position */
+    image-rendering: pixelated;
+}
+
+.cursor-spark {
+    width: 4px;
+    height: 4px;
+    margin: -2px 0 0 -2px;
+    opacity: 0;
+    box-shadow:
+        0 -12px var(--primary-alt), 12px 0 var(--primary-alt), 0 12px var(--primary-alt), -12px 0 var(--primary-alt),
+        8px -8px #fff, 8px 8px #fff, -8px 8px #fff, -8px -8px #fff;
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :is(a, button:enabled, .boss-enemy-container),
+    :is(a, button:enabled, .boss-enemy-container) * {
+        cursor: none;
+    }
+
+    .hand-cursor.visible img {
+        animation: hand-tap 0.6s steps(1) infinite;
     }
 }
 
-/* Hide custom cursor on touch devices */
-@media (max-width: 768px) {
-    .pixel-cursor-container {
-        display: none !important;
-    }
-    body {
-        cursor: auto;
-    }
+@keyframes hand-tap {
+    50% { translate: 0 4px; }
 }

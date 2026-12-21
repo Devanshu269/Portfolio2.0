@@ -1,98 +1,201 @@
-@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
-
-.rpg-loader-wrapper {
+/* A cartridge goes into the console, the TV turns on, then the camera moves into the TV.
+   The picture is the rooftop at 1/zoom size, so it lines up with the real one behind it. */
+.loader {
+    --time: 4.4s;
+    --zoom: 2.4;
+    --tv-width: calc(100vw / var(--zoom));
+    --box: min(74px, 11vh);
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: #000; /* Pure black like an old monitor */
-    z-index: 9999;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: 'VT323', monospace;
+    inset: 0;
+    z-index: 30;
+    overflow: hidden;
+    background: #120f22;
+    animation: loader-leave var(--time) steps(6) both;
+}
+
+@keyframes loader-leave {
+    0%, 88% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.loader-room {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 34vh;
+    animation: loader-zoom var(--time) steps(24) both;
+}
+
+@keyframes loader-zoom {
+    0%, 70% { transform: none; }
+    88%, 100% { transform: translateY(16vh) scale(var(--zoom)); }
+}
+
+.loader-tv {
+    position: absolute;
+    top: 34vh;
+    left: 50%;
+    padding: 16px;
+    background: #4a4368;
+    border: 4px solid var(--ink);
+    box-shadow: 0 0 0 4px var(--line);
+    transform: translate(-50%, -50%);
+}
+
+.loader-tv > div {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--tv-width);
+    height: calc(100vh / var(--zoom));
+    overflow: hidden;
+    background: #05060f;
+}
+
+.loader-tv img {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: calc(max(100vw, 177.78vh) / var(--zoom));
+    image-rendering: pixelated;
+    transform: translateX(-50%);
+    animation: loader-tv-on var(--time) steps(1) both;
+}
+
+@keyframes loader-tv-on {
+    0% { opacity: 0; }
+    35% { opacity: 1; filter: brightness(4); }
+    38% { opacity: 0.2; filter: none; }
+    41%, 100% { opacity: 1; }
+}
+
+.loader-tv p {
+    position: relative;
+    padding: 0 8px;
+    font: 400 clamp(0.85rem, 2vw, 1.7rem)/1.6 'Press Start 2P', monospace;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-shadow: 3px 3px 0 #000;
+    animation: loader-name var(--time) steps(1) both;
+}
+
+@keyframes loader-name {
+    0% { opacity: 0; }
+    44% { opacity: 1; }
+    72%, 100% { opacity: 0; }
+}
+
+/* Cuts the cartridge off at the top of the console, so it slides inside */
+.loader-slot {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 68vh;
     overflow: hidden;
 }
 
-.rpg-container {
+.loader-cartridge {
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - var(--box) * 0.65);
+    width: calc(var(--box) * 1.3);
+    height: calc(var(--box) * 1.4);
+    padding: calc(var(--box) * 0.18) calc(var(--box) * 0.14);
+    background: var(--primary);
+    clip-path: polygon(0 8px, 8px 8px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px, 100% 100%, 0 100%);
+    animation: loader-insert var(--time) steps(9) both;
+}
+
+.loader-cartridge svg {
+    display: block;
+    width: 100%;
+    height: calc(var(--box) * 0.95);
+    background: #26415f;
+    border: 3px solid var(--ink);
+}
+
+@keyframes loader-insert {
+    0% { transform: translateY(-68vh); }
+    16%, 24% { transform: translateY(-30%); }
+    32%, 100% { transform: translateY(60%); }
+}
+
+.loader-console {
+    position: absolute;
+    inset: 68vh 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 25px;
-    width: 80%;
-    max-width: 500px;
 }
 
-/* Pixel Art Heart drawn with box-shadows */
-.rpg-icon {
-    margin-bottom: 20px;
+.loader-box {
+    position: relative;
+    width: min(300px, 76vw);
+    height: var(--box);
+    background: var(--line);
+    border: 4px solid var(--ink);
 }
 
-.pixel-heart {
-    width: 10px;
-    height: 10px;
-    background: transparent;
-    box-shadow: 
-        10px -10px 0 var(--primary), 20px -10px 0 var(--primary), 
-        50px -10px 0 var(--primary), 60px -10px 0 var(--primary),
-        0px 0px 0 var(--primary), 10px 0px 0 var(--primary), 20px 0px 0 var(--primary), 30px 0px 0 var(--primary), 40px 0px 0 var(--primary), 50px 0px 0 var(--primary), 60px 0px 0 var(--primary), 70px 0px 0 var(--primary),
-        0px 10px 0 var(--primary), 10px 10px 0 var(--primary), 20px 10px 0 var(--primary), 30px 10px 0 var(--primary), 40px 10px 0 var(--primary), 50px 10px 0 var(--primary), 60px 10px 0 var(--primary), 70px 10px 0 var(--primary),
-        10px 20px 0 var(--primary), 20px 20px 0 var(--primary), 30px 20px 0 var(--primary), 40px 20px 0 var(--primary), 50px 20px 0 var(--primary), 60px 20px 0 var(--primary),
-        20px 30px 0 var(--primary), 30px 30px 0 var(--primary), 40px 30px 0 var(--primary), 50px 30px 0 var(--primary),
-        30px 40px 0 var(--primary), 40px 40px 0 var(--primary);
-    transform: translateX(-40px) scale(0.8);
-    transition: transform 0.2s ease;
+.loader-box::before {
+    content: '';
+    position: absolute;
+    inset: 8px 60px auto;
+    height: 12px;
+    background: var(--ink);
 }
 
-.rpg-pulse .pixel-heart {
-    animation: rpg-heart-beat 1s infinite;
+/* Power light */
+.loader-box::after {
+    content: '';
+    position: absolute;
+    right: 16px;
+    bottom: 12px;
+    width: 12px;
+    height: 12px;
+    background: #7fe0a8;
+    animation: loader-power var(--time) steps(1) both;
 }
 
-@keyframes rpg-heart-beat {
-    0%, 100% { transform: translateX(-40px) scale(0.8); }
-    50% { transform: translateX(-40px) scale(1); }
+@keyframes loader-power {
+    0% { background: #5a1a1a; }
+    34% { background: #7fe0a8; }
 }
 
-.rpg-status-text {
-    color: #fff;
-    font-size: 2rem;
-    margin: 0;
-    text-transform: uppercase;
-    text-shadow: 2px 2px 0px var(--primary);
-    letter-spacing: 2px;
+.loader-console p {
+    margin: 2vh 0 1vh;
+    font-size: 1.8rem;
+    line-height: 1.2;
+    color: var(--cream);
 }
 
-.rpg-blink {
-    animation: text-blink 0.8s steps(2, start) infinite;
-    color: var(--primary-alt);
-    text-shadow: 2px 2px 0px var(--primary);
+.loader-track {
+    width: min(300px, 76vw);
+    height: 22px;
+    padding: 3px;
+    background: var(--ink);
+    border: 3px solid var(--cream);
 }
 
-@keyframes text-blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
-}
-
-.rpg-progress-container {
-    width: 100%;
-    height: 30px;
-    border: 4px solid #fff;
-    padding: 4px;
-    background: transparent;
-    box-shadow: 4px 4px 0px rgba(255, 255, 255, 0.2);
-}
-
-.rpg-progress-bar {
+.loader-track div {
     height: 100%;
-    background: var(--primary);
-    /* Blocky filling transition */
-    transition: width 0.1s steps(10, end);
+    background: var(--primary-alt);
+    animation: loader-fill var(--time) steps(20) both;
 }
 
-.rpg-percentage {
-    color: var(--primary-alt);
-    font-size: 1.5rem;
-    text-shadow: 2px 2px 0px #000;
-    align-self: flex-end;
+@keyframes loader-fill {
+    from { width: 0; }
+    64%, to { width: 100%; }
+}
+
+.loader-skip {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+}
+
+/* Phones: a wide TV instead of one shaped like the phone */
+@media (orientation: portrait) {
+    .loader {
+        --zoom: 3.4;
+        --tv-width: min(78vw, 640px);
+    }
 }
