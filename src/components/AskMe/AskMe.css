@@ -1,0 +1,147 @@
+.ask-form {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: 14px;
+}
+
+.ask-form input {
+    flex: 1;
+    min-width: 0;
+    height: 52px;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 1.6rem;
+    color: #fff;
+    background: var(--night);
+    border: 3px solid var(--line);
+    border-radius: 0;
+}
+
+.ask-form input::placeholder {
+    color: var(--muted);
+}
+
+/* ── Chat window ── */
+.ask-chat {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 40px;
+}
+
+.ask-chat .ask-form {
+    flex: none;
+}
+
+.ask-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 4px solid var(--line);
+}
+
+.ask-face {
+    flex: none;
+    width: 80px;
+    height: 80px;
+}
+
+.ask-header h2 {
+    font-size: 1.3rem;
+    color: var(--cream);
+    text-shadow: 3px 3px 0 var(--primary);
+}
+
+.ask-header p {
+    font-size: 1.5rem;
+    line-height: 1.2;
+    color: var(--primary-alt);
+}
+
+.ask-log {
+    position: relative; /* message offsets are measured from here */
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding-right: 10px;
+    font-size: 1.7rem;
+    line-height: 1.3;
+}
+
+.ask-log p {
+    flex: none;
+    max-width: min(78%, 46rem);
+    padding: 10px 16px;
+    overflow-wrap: anywhere;
+    animation: rise 0.25s steps(4) both;
+}
+
+.ask-log .from-bot {
+    color: var(--cream);
+    background: var(--card);
+    border: 3px solid var(--line);
+}
+
+.ask-log .from-visitor {
+    align-self: flex-end;
+    color: #fff;
+    background: var(--primary);
+}
+
+/* The answer lands just after the question */
+.ask-log .from-bot:not(:first-child) {
+    animation-delay: 0.25s;
+}
+
+.ask-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ask-suggestions button {
+    min-height: 44px;
+    padding: 4px 14px;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    text-align: left;
+    color: var(--primary-alt);
+    background: var(--card);
+    border: 2px solid var(--primary-alt);
+}
+
+.ask-suggestions button:hover {
+    color: var(--ink);
+    background: var(--primary-alt);
+}
+
+@media (max-width: 1199px) {
+    .ask-chat {
+        height: calc(100dvh - 100px);
+        padding: 16px;
+    }
+
+    .ask-log p {
+        max-width: 92%;
+    }
+
+    /* One row that scrolls sideways, so answers keep the space */
+    .ask-suggestions {
+        flex: none;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+
+    .ask-suggestions button {
+        flex: none;
+    }
+}

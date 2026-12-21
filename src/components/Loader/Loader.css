@@ -1,98 +1,39 @@
-@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
-
-.rpg-loader-wrapper {
+/* He stands on the ledge while the game loads */
+.loader {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: #000; /* Pure black like an old monitor */
-    z-index: 9999;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: 'VT323', monospace;
-    overflow: hidden;
-}
-
-.rpg-container {
+    inset: auto 0 0;
+    height: var(--ledge);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 25px;
-    width: 80%;
-    max-width: 500px;
+    justify-content: center;
+    gap: 10px;
 }
 
-/* Pixel Art Heart drawn with box-shadows */
-.rpg-icon {
-    margin-bottom: 20px;
+.loader-sprite {
+    position: absolute;
+    bottom: calc(100% - 2px);
+    width: 144px;
+    height: 248px;
+    transform-origin: bottom;
+    animation: hero-idle 0.4s steps(1) infinite;
 }
 
-.pixel-heart {
-    width: 10px;
-    height: 10px;
-    background: transparent;
-    box-shadow: 
-        10px -10px 0 var(--primary), 20px -10px 0 var(--primary), 
-        50px -10px 0 var(--primary), 60px -10px 0 var(--primary),
-        0px 0px 0 var(--primary), 10px 0px 0 var(--primary), 20px 0px 0 var(--primary), 30px 0px 0 var(--primary), 40px 0px 0 var(--primary), 50px 0px 0 var(--primary), 60px 0px 0 var(--primary), 70px 0px 0 var(--primary),
-        0px 10px 0 var(--primary), 10px 10px 0 var(--primary), 20px 10px 0 var(--primary), 30px 10px 0 var(--primary), 40px 10px 0 var(--primary), 50px 10px 0 var(--primary), 60px 10px 0 var(--primary), 70px 10px 0 var(--primary),
-        10px 20px 0 var(--primary), 20px 20px 0 var(--primary), 30px 20px 0 var(--primary), 40px 20px 0 var(--primary), 50px 20px 0 var(--primary), 60px 20px 0 var(--primary),
-        20px 30px 0 var(--primary), 30px 30px 0 var(--primary), 40px 30px 0 var(--primary), 50px 30px 0 var(--primary),
-        30px 40px 0 var(--primary), 40px 40px 0 var(--primary);
-    transform: translateX(-40px) scale(0.8);
-    transition: transform 0.2s ease;
+.loader p {
+    font-size: 1.8rem;
+    line-height: 1.2;
+    color: var(--cream);
 }
 
-.rpg-pulse .pixel-heart {
-    animation: rpg-heart-beat 1s infinite;
+.loader-track {
+    width: min(420px, 80vw);
+    height: 24px;
+    padding: 3px;
+    background: var(--ink);
+    border: 3px solid var(--cream);
 }
 
-@keyframes rpg-heart-beat {
-    0%, 100% { transform: translateX(-40px) scale(0.8); }
-    50% { transform: translateX(-40px) scale(1); }
-}
-
-.rpg-status-text {
-    color: #fff;
-    font-size: 2rem;
-    margin: 0;
-    text-transform: uppercase;
-    text-shadow: 2px 2px 0px var(--primary);
-    letter-spacing: 2px;
-}
-
-.rpg-blink {
-    animation: text-blink 0.8s steps(2, start) infinite;
-    color: var(--primary-alt);
-    text-shadow: 2px 2px 0px var(--primary);
-}
-
-@keyframes text-blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
-}
-
-.rpg-progress-container {
-    width: 100%;
-    height: 30px;
-    border: 4px solid #fff;
-    padding: 4px;
-    background: transparent;
-    box-shadow: 4px 4px 0px rgba(255, 255, 255, 0.2);
-}
-
-.rpg-progress-bar {
+.loader-track div {
     height: 100%;
-    background: var(--primary);
-    /* Blocky filling transition */
-    transition: width 0.1s steps(10, end);
-}
-
-.rpg-percentage {
-    color: var(--primary-alt);
-    font-size: 1.5rem;
-    text-shadow: 2px 2px 0px #000;
-    align-self: flex-end;
+    background: var(--primary-alt);
 }

@@ -1,182 +1,154 @@
-/* ── Section Padding ── */
-.skills-section {
-    padding: 120px 0;
-}
-
-/* ── RPG Inventory Layout ── */
-.inventory-layout {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-    margin-top: 40px;
-    max-width: 900px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-@media (min-width: 900px) {
-    .inventory-layout {
-        flex-direction: row;
-        align-items: flex-start;
-        transform: translateX(-30px); /* Only shift on desktop */
-    }
-}
-
-/* ── Inventory Tooltip Box ── */
-.inventory-tooltip {
-    flex: 1;
-    min-width: 300px;
-    min-height: 220px;
-    background: #0000AA; /* Classic JRPG blue */
-    background: linear-gradient(135deg, #0000AA 0%, #000055 100%);
-    border: 4px solid #fff;
-    border-radius: 8px;
-    padding: 24px;
-    box-shadow: 
-        inset 0 0 0 4px #000,
-        8px 8px 0 rgba(0,0,0,0.8);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.tooltip-header {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 16px;
-    border-bottom: 2px solid rgba(255,255,255,0.2);
-    padding-bottom: 12px;
-}
-
-.tooltip-icon {
-    font-size: 2.5rem;
-    filter: drop-shadow(2px 2px 0 #000);
-}
-
-.tooltip-header h3 {
-    font-family: 'Press Start 2P', monospace;
-    font-size: 1rem;
-    margin: 0 0 8px 0;
-    text-shadow: 2px 2px 0 #000;
-}
-
-.tooltip-type {
-    font-family: 'VT323', monospace;
-    font-size: 1.2rem;
-    color: #FBC02D;
-    text-shadow: 2px 2px 0 #000;
-}
-
-.tooltip-stats {
-    font-family: 'VT323', monospace;
-    font-size: 1.1rem;
-    color: #4CAF50;
-    margin-bottom: 12px;
-    text-shadow: 1px 1px 0 #000;
-}
-
-.tooltip-desc {
-    font-family: 'VT323', monospace;
-    font-size: 1.3rem;
-    color: #fff;
-    line-height: 1.4;
-    text-shadow: 1px 1px 0 #000;
-}
-
-.tooltip-empty {
-    font-family: 'Press Start 2P', monospace;
-    font-size: 0.8rem;
-    color: #aaa;
-    text-align: center;
-    line-height: 1.6;
-}
-
-.blinking-arrow {
-    display: inline-block;
-    color: #FBC02D;
-    animation: blink 1s steps(2, start) infinite;
-}
-@keyframes blink {
-    to { visibility: hidden; }
-}
-
-/* ── Inventory Grid ── */
-.inventory-grid {
-    flex: 2;
+.item-info {
     display: grid;
-    grid-template-columns: repeat(4, 1fr); /* 4 columns on mobile/tablet */
-    gap: 12px;
-    background: #111;
-    padding: 20px;
-    border: 4px solid #333;
-    border-radius: 8px;
-    box-shadow: 8px 8px 0 rgba(0,0,0,0.8);
+    grid-template-columns: auto 230px minmax(0, 1fr);
+    align-items: center;
+    gap: 22px;
+    min-height: 122px;
+    padding: 16px 20px;
+    line-height: 1.25;
 }
 
-@media (min-width: 900px) {
-    .inventory-grid {
-        grid-template-columns: repeat(5, 1fr); /* exactly 5 columns on desktop for 20 slots */
+.item-icon {
+    width: 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+    font-size: 2.8rem;
+    background: var(--night);
+    border: 4px solid var(--line);
+}
+
+.item-info h3 {
+    margin-bottom: 6px;
+    font-size: 1rem;
+}
+
+.item-type {
+    color: var(--muted);
+}
+
+.item-stats {
+    color: var(--primary-alt);
+}
+
+.sky {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px 40px;
+    margin-top: 28px;
+}
+
+.sky h3 {
+    font-size: 0.875rem;
+    color: var(--primary-alt);
+    text-shadow: 2px 2px 0 var(--ink);
+}
+
+.constellation {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 12px 0 26px;
+}
+
+/* 96px apart and 26px up or down: the line to the next star is drawn from those numbers */
+.constellation button {
+    position: relative;
+    width: 96px;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 6px;
+    font-size: 1.3rem;
+    line-height: 1;
+    color: var(--cream);
+    text-shadow: 2px 2px 0 var(--ink);
+}
+
+.constellation button:nth-child(even) {
+    top: 26px;
+}
+
+.constellation button:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    width: 99.5px;
+    border-top: 3px dotted #8fa6d8;
+    transform-origin: left;
+    rotate: 15.15deg;
+}
+
+.constellation button:nth-child(even)::before {
+    rotate: -15.15deg;
+}
+
+.constellation span {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    font-size: 2.1rem;
+    background: var(--ink);
+    border: 3px solid var(--line);
+}
+
+.constellation button:hover span,
+.constellation [aria-pressed='true'] span {
+    background: #26415f;
+    border-color: var(--primary-alt);
+}
+
+.constellation [aria-pressed='true'] span {
+    animation: bounce 0.8s steps(1) infinite;
+}
+
+@media (min-width: 1200px) and (max-height: 760px) {
+    .sky {
+        gap: 14px 40px;
+        margin-top: 18px;
     }
 }
 
-.inventory-slot {
-    width: 100%;
-    aspect-ratio: 1;
-    background: #222;
-    border-top: 3px solid #000;
-    border-left: 3px solid #000;
-    border-bottom: 3px solid #444;
-    border-right: 3px solid #444;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    cursor: pointer;
-    transition: background 0.1s;
-    padding: 8px;
-    box-sizing: border-box;
-}
+@media (max-width: 860px) {
+    .item-info {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 12px 16px;
+        min-height: 230px;
+        padding: 14px;
+    }
 
-.inventory-slot.empty-slot {
-    cursor: default;
-    background: #1a1a1a;
-}
+    .item-info > :last-child {
+        grid-column: 1 / -1;
+    }
 
-.inventory-slot.has-item:hover {
-    background: #333;
-    border-top: 3px solid #444;
-    border-left: 3px solid #444;
-    border-bottom: 3px solid #000;
-    border-right: 3px solid #000;
-}
+    .sky {
+        gap: 20px;
+    }
 
-.slot-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    transition: transform 0.1s;
-    width: 100%;
-}
+    .sky > div {
+        width: 100%;
+    }
 
-.slot-icon {
-    font-size: 1.6rem;
-    filter: drop-shadow(2px 2px 0 #000);
-}
+    /* Rows wrap here, so the zigzag and its lines would not join up */
+    .constellation {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+        gap: 14px 0;
+        padding-bottom: 0;
+    }
 
-.slot-name {
-    font-family: 'Press Start 2P', monospace;
-    font-size: 0.4rem;
-    color: #fff;
-    text-align: center;
-    text-shadow: 1px 1px 0 #000;
-    word-break: break-word;
-    width: 100%;
-    line-height: 1.2;
-}
+    .constellation button {
+        width: auto;
+        font-size: 1.2rem;
+    }
 
-.inventory-slot.has-item:hover .slot-item {
-    transform: scale(1.1);
+    .constellation button:nth-child(even) {
+        top: 0;
+    }
+
+    .constellation button::before {
+        display: none;
+    }
 }

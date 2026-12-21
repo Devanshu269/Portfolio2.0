@@ -13,15 +13,15 @@ Welcome to **Portfolio 2.0**, an interactive personal website built like a 16-bi
 
 ## ⚔️ QUEST LOG (FEATURES)
 - **Dynamic RPG Themes:** Choose your class (Warrior, Mage, Rogue) to instantly shift the entire site's magic color palette!
-- **Hidden Trophy System:** Find easter eggs, hit achievements, and unlock badges stored in a secret Trophy Room Modal in the Navbar.
 - **The Konami Code (⬆️⬆️⬇️⬇️⬅️➡️⬅️➡️ B A):** Input the classic cheat code on your keyboard to unlock "Hacker Mode" and hack the mainframe!
 - **8-Bit Boss Fight Contact Form:** Face off against the Recruiter Boss in a classic turn-based JRPG battle UI at the bottom of the page.
-- **Interactive Custom Cursor:** A glowing Pokéball that reacts and shakes when hovering over interactive objects.
-- **Companions & Environment:** A little 8-bit Mario follows your scroll progress, while giant pixel clouds and stars drift in the background.
+- **Interactive Custom Cursor:** A pixel arrow that turns into a tapping hand over anything clickable.
+- **Rooftop at Night:** Every page sits in front of the same pixel city, with twinkling stars and windows that switch on and off.
+- **DevBit:** A chat that answers questions about Devanshu.
 
 ## 🎒 INVENTORY (TECH STACK)
 - **Engine:** React 19 + Vite
-- **Physics & Animation:** Framer Motion (for all that smooth character movement and transitions)
+- **Animation:** Stepped CSS animations, like old sprites
 - **Magic Spells:** EmailJS (for casting messages straight to the inbox)
 - **Styling:** Custom CSS + CSS Variables (Pure vanilla retro vibes, no bloat)
 

@@ -1,8 +1,8 @@
 .boss-enemy-container {
     position: fixed;
     z-index: 999999;
-    cursor: crosshair;
     transform: translate(-50%, -50%);
+    transition: left 0.6s steps(12), top 0.6s steps(12);
 }
 
 .boss-sprite {

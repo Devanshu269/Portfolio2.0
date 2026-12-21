@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from 'react';
-import { useAchievements } from '../../context/AchievementContext';
 import SpaceInvaderMiniGame from './SpaceInvaderMiniGame';
 import './KonamiCode.css';
 
@@ -15,7 +14,6 @@ const KonamiCode = () => {
     const [coins, setCoins] = useState([]);
     const keysRef = useRef([]);
     const timerRef = useRef(null);
-    const { unlockAchievement } = useAchievements();
 
     useEffect(() => {
         const onKey = (e) => {
@@ -26,7 +24,6 @@ const KonamiCode = () => {
                 setTimeout(() => document.body.classList.remove('hacker-mode'), 5000);
                 
                 setShowMiniGame(true);
-                unlockAchievement('konami_code');
                 keysRef.current = [];
             }
         };
@@ -54,7 +51,6 @@ const KonamiCode = () => {
 
     const handleBossDefeat = () => {
         setShowMiniGame(false);
-        unlockAchievement('boss_slayer');
         trigger();
     };
 

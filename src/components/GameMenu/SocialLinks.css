@@ -1,0 +1,16 @@
+.social-links {
+    display: flex;
+}
+
+.social-links > * {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    color: var(--cream);
+}
+
+.social-links > :hover {
+    color: var(--ink);
+    background: var(--primary-alt);
+}

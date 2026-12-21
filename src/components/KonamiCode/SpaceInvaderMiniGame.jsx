@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { useAudio } from '../../context/AudioContext';
 import './MiniGame.css';
 
@@ -30,39 +29,25 @@ const SpaceInvaderMiniGame = ({ onDefeat }) => {
         
         if (newHealth <= 0) {
             setDefeated(true);
-            playSfx('explosion'); // Need to use powerup or victory if explosion not found
+            playSfx('victory');
             setTimeout(onDefeat, 1000);
         } else {
             playSfx('jump');
         }
     };
 
+    if (defeated) return null;
+
     return (
-        <AnimatePresence>
-            {!defeated && (
-                <motion.div
-                    className="boss-enemy-container"
-                    initial={{ scale: 0, opacity: 0 }}
-                    animate={{ 
-                        scale: 1, 
-                        opacity: 1,
-                        left: `${position.x}%`,
-                        top: `${position.y}%`
-                    }}
-                    exit={{ scale: 2, opacity: 0, rotate: 180 }}
-                    transition={{ type: 'spring', stiffness: 100, damping: 10 }}
-                    onClick={handleHit}
-                >
-                    <div className={`boss-sprite health-${health}`}>
-                        <div className="boss-health-bar">
-                            <div className="health-fill" style={{ width: `${(health / 3) * 100}%` }}></div>
-                        </div>
-                        {/* CSS Pixel Art Invader */}
-                        <div className="invader-pixel-art"></div>
-                    </div>
-                </motion.div>
-            )}
-        </AnimatePresence>
+        <div className="boss-enemy-container" style={{ left: `${position.x}%`, top: `${position.y}%` }} onClick={handleHit}>
+            <div className={`boss-sprite health-${health}`}>
+                <div className="boss-health-bar">
+                    <div className="health-fill" style={{ width: `${(health / 3) * 100}%` }}></div>
+                </div>
+                {/* CSS Pixel Art Invader */}
+                <div className="invader-pixel-art"></div>
+            </div>
+        </div>
     );
 };
 

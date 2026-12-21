@@ -1,190 +1,284 @@
-.education-section {
-    padding: var(--section-padding);
-    position: relative;
-    background: radial-gradient(circle at 0% 0%, rgba(211, 47, 47, 0.04), transparent 60%);
+.edu {
+    display: grid;
+    padding: 16px 22px;
+    font-size: 1.45rem;
+    line-height: 1.25;
 }
 
-.education-grid {
+.edu article {
+    grid-area: 1 / 1;
+    visibility: hidden;
+}
+
+.edu .open {
+    visibility: visible;
+}
+
+.edu h3 {
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.edu header {
     display: flex;
-    flex-direction: column;
-    gap: 40px;
-    margin-top: 60px;
-}
-
-.education-card {
-    display: flex;
-    align-items: flex-start;
-    padding: 40px;
-    border-radius: 24px;
-    gap: 30px;
-    transition: var(--transition-smooth);
-}
-
-.education-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(211, 47, 47, 0.3);
-    background: rgba(255, 255, 255, 0.05);
-}
-
-.edu-icon-wrapper {
-    width: 60px;
-    height: 60px;
-    background: rgba(211, 47, 47, 0.08);
-    border-radius: 16px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-shrink: 0;
-}
-
-.edu-content {
-    flex: 1;
-}
-
-.edu-header {
-    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
     justify-content: space-between;
-    align-items: center;
+    gap: 0 24px;
     margin-bottom: 8px;
 }
 
-.edu-header h3 {
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    letter-spacing: 0.5px;
+.edu header p {
+    font-size: 1.6rem;
+    color: var(--primary-alt);
 }
 
-.edu-period {
-    font-size: 0.85rem;
-    color: var(--primary);
-    font-weight: 600;
-    background: rgba(211, 47, 47, 0.08);
-    padding: 6px 14px;
-    border-radius: 100px;
-    font-family: 'Rajdhani', sans-serif;
+.edu .tags {
+    margin: 10px 0;
 }
 
-.edu-institution {
-    font-size: 1.1rem;
-    color: var(--text-secondary);
-    margin-bottom: 16px;
-    font-weight: 500;
-}
-
-.edu-description {
-    color: var(--text-secondary);
-    line-height: 1.6;
-    font-size: 0.95rem;
-}
-
-/* Accreditation Tags - Achievement badge style */
-.edu-accreditations {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 16px;
-}
-
-.edu-tag {
-    font-size: 0.75rem;
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    font-family: 'Rajdhani', sans-serif;
-}
-
-.accreditation-tag {
-    background: rgba(255, 215, 0, 0.08);
-    color: var(--accent-gold);
-    border: 1px solid rgba(255, 215, 0, 0.2);
-}
-
-/* Meta Grid */
-.edu-meta-grid {
+.edu dl {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
-    margin-top: 20px;
-    padding-top: 20px;
-    border-top: 1px solid var(--glass-border);
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 8px 20px;
+    padding-top: 10px;
+    border-top: 3px dashed var(--line);
 }
 
-.edu-meta-item {
+.edu dt {
+    font-size: 1.3rem;
+    line-height: 1.1;
+    color: var(--muted);
+}
+
+/* ── Four buildings on the ledge, each stage taller than the last ── */
+.skyline {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+    gap: 16px;
+    min-height: 200px;
+    padding-top: 66px; /* room for him on the tallest roof */
+}
+
+.building {
+    position: relative;
+    height: calc(100% - var(--lower));
+    max-height: 340px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-}
-
-.edu-meta-label {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--text-secondary);
-    font-weight: 600;
-    font-family: 'Orbitron', sans-serif;
-}
-
-.edu-meta-value {
-    font-size: 0.85rem;
-    color: var(--text-primary);
-    font-weight: 500;
-}
-
-/* Link Button */
-.edu-link-container {
-    margin-top: 20px;
-}
-
-.edu-link-btn {
-    display: inline-flex;
     align-items: center;
-    gap: 8px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    background: linear-gradient(135deg, rgba(211, 47, 47, 0.1) 0%, rgba(251, 192, 45, 0.1) 100%);
-    border: 1px solid rgba(211, 47, 47, 0.25);
-    padding: 8px 16px;
-    border-radius: 10px;
-    transition: var(--transition-smooth);
-    cursor: pointer;
+    gap: 2px;
+    padding: 8px 8px 0;
+    line-height: 1.15;
+    text-align: center;
+    color: var(--cream);
+    background: #1d2c52;
+    border: 4px solid var(--line);
+    border-bottom: 0;
 }
 
-.edu-link-btn:hover {
-    transform: translateY(-2px);
-    background: linear-gradient(135deg, rgba(211, 47, 47, 0.25) 0%, rgba(251, 192, 45, 0.25) 100%);
-    border-color: rgba(211, 47, 47, 0.5);
-    box-shadow: 0 4px 12px rgba(211, 47, 47, 0.15);
+.building:nth-child(1) { --lower: 36px; }
+.building:nth-child(2) { --lower: 24px; }
+.building:nth-child(3) { --lower: 12px; }
+.building:nth-child(4) { --lower: 0px; }
+
+/* Windows fill whatever height is left. They light up in the open building. */
+.building::after {
+    content: '';
+    flex: 1;
+    width: calc(100% - 24px);
+    min-height: 0;
+    margin-top: 10px;
+    background: repeating-linear-gradient(90deg, #35507f 0 14px, transparent 14px 28px);
+    mask: repeating-linear-gradient(#000 0 14px, transparent 14px 26px);
 }
 
-.edu-link-icon {
-    width: 14px;
-    height: 14px;
-    transition: transform 0.3s ease;
+/* Antenna light on the roof */
+.building::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: calc(50% - 4px);
+    width: 8px;
+    height: 24px;
+    background: linear-gradient(var(--line) 8px, var(--line) 0);
 }
 
-.edu-link-btn:hover .edu-link-icon {
-    transform: translate(2px, -2px);
+.building:hover {
+    border-color: var(--cream);
 }
 
+.building[aria-pressed='true'] {
+    border-color: var(--primary-alt);
+}
 
+/* He stands there instead, and drops in when a building is picked */
+.building[aria-pressed='true']::before {
+    display: none;
+}
 
-@media (max-width: 768px) {
-    .education-card {
-        flex-direction: column;
-        gap: 20px;
-        padding: 24px;
+.building-player {
+    position: absolute;
+    bottom: calc(100% + 3px);
+    left: calc(50% - 18px);
+    width: 36px;
+    height: 62px;
+    animation: roof-hop 0.4s steps(6);
+}
+
+@keyframes roof-hop {
+    from { transform: translateY(-28px); }
+    60% { transform: none; }
+    80% { transform: translateY(-8px); }
+}
+
+.building-flag {
+    position: absolute;
+    bottom: calc(100% + 4px);
+    right: 14px;
+    width: 4px;
+    height: 40px;
+    background: var(--cream);
+}
+
+.building-flag::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 4px;
+    border: solid transparent;
+    border-width: 9px 20px 9px 0;
+    border-right-color: var(--primary-alt);
+}
+
+.building[aria-pressed='true']::after {
+    background: repeating-linear-gradient(90deg, #ffcf6e 0 14px, transparent 14px 28px);
+}
+
+.building-school {
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.building-sign {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+[aria-pressed='true'] > .building-sign {
+    color: var(--primary-alt);
+}
+
+@media (min-width: 1200px) and (max-height: 760px) {
+    .edu {
+        padding: 10px 18px;
+        font-size: 1.35rem;
+        line-height: 1.15;
     }
 
-    .edu-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
+    .edu .tags {
+        margin: 6px 0;
     }
 
-    .edu-period {
-        align-self: flex-start;
+    .edu dl {
+        padding-top: 6px;
+    }
+
+    .skyline {
+        min-height: 140px;
+        padding-top: 64px;
+    }
+
+    .building {
+        padding-top: 6px;
+    }
+
+    /* No height for it here, the card above names the school */
+    .building-school {
+        display: none;
+    }
+
+    .edu header {
+        margin-bottom: 4px;
+    }
+
+    /* Its height goes to him on the roof */
+    .section-stage:has(.skyline) > .section-subtitle {
+        display: none;
+    }
+}
+
+@media (min-width: 1200px) and (min-height: 900px) {
+    .skyline {
+        padding-top: 130px;
+    }
+
+    .building-player {
+        left: calc(50% - 36px);
+        width: 72px;
+        height: 124px;
+    }
+}
+
+@media (max-width: 1199px) {
+    .skyline {
+        height: 300px;
+        flex: none;
+    }
+}
+
+@media (max-width: 860px) {
+    .edu {
+        padding: 14px;
+    }
+
+    .edu dl {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* The buildings go first here, so choosing one never means scrolling back up */
+    .skyline {
+        order: -1;
+        height: 290px;
+        gap: 6px;
+    }
+
+    .section-stage:has(.skyline) > :is(.section-subtitle, .section-title) {
+        order: -2;
+    }
+}
+
+@media (max-width: 600px) {
+    .skyline {
+        height: 260px;
+    }
+
+    .building {
+        padding-inline: 0;
+        font-size: 1.25rem;
+    }
+
+    /* Narrow roofs: he steps left so the flag stays clear of him */
+    .building:last-child .building-player {
+        left: 2px;
+    }
+
+    .building-flag {
+        right: 4px;
+    }
+
+    .building-sign {
+        font-family: inherit;
+        font-size: 1.15rem;
+        line-height: 1.15;
+        text-transform: none;
+    }
+
+    .building-school {
+        display: none;
     }
 }

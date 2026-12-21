@@ -1,6 +1,4 @@
-import { motion } from 'framer-motion';
-import { Briefcase, Calendar, MapPin } from 'lucide-react';
-import TiltCard from '../TiltCard/TiltCard';
+import { Calendar, MapPin } from 'lucide-react';
 import './Work.css';
 
 const Work = () => {
@@ -55,69 +53,41 @@ const Work = () => {
         }
     ];
 
+    // Levels count up from the first job, so the newest role has the highest
+    let level = experiences.flatMap(({ roles }) => roles).length;
+
     return (
-        <section id="work" className="work-section bg-pixel-dungeon">
-            <div className="container">
-                <div className="section-header">
-                    <span className="section-subtitle">Professional Journey</span>
-                    <h2 className="section-title">Work <br /> <span className="outline-text">Experience</span></h2>
-                </div>
+        <section className="section">
+            <p className="section-subtitle">Professional Journey</p>
+            <h2 className="section-title">Work Experience</h2>
 
-                <div className="experience-list">
-                    {experiences.map((exp, index) => (
-                        <motion.div
-                            key={index}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.6, delay: index * 0.1 }}
-                            style={{ perspective: 1000 }}
-                        >
-                            <div className="experience-card rpg-window">
-                                <div className="exp-left">
-                                    <div className="exp-icon">
-                                        <Briefcase size={32} />
-                                    </div>
-                                    <div className="exp-company-details">
-                                        <h3 className="company-name">{exp.company}</h3>
-                                        <div className="exp-company-meta">
-                                            <span><Calendar size={14} /> {exp.period}</span>
-                                            <span><MapPin size={14} /> {exp.location}</span>
-                                        </div>
-                                        {exp.roles.length > 1 && (
-                                            <div className="promotion-badge animate-pulse">
-                                                <span className="promo-star">★</span> LEVEL UP!
-                                            </div>
-                                        )}
-                                    </div>
-                                </div>
-
-                                <div className={`exp-roles-container ${exp.roles.length > 1 ? 'has-multiple-roles' : ''}`}>
-                                    {exp.roles.map((role, rIndex) => (
-                                        <div key={rIndex} className="exp-role-item">
-                                            {exp.roles.length > 1 && <div className="timeline-node" />}
-                                            <div className="role-header">
-                                                <h4 className="role-title">[{role.title}]</h4>
-                                                <span className="role-period">{role.period}</span>
-                                            </div>
-                                            <ul className="role-achievements">
-                                                {role.achievements.map((achieve, i) => (
-                                                    <li key={i} dangerouslySetInnerHTML={{ __html: achieve }}></li>
-                                                ))}
-                                            </ul>
-                                            <div className="exp-tags">
-                                                {role.tags.map(tag => (
-                                                    <span key={tag} className="tag">{tag}</span>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        </motion.div>
-                    ))}
-                </div>
-            </div>
+            {experiences.map(({ company, period, location, roles }) => (
+                <article key={company} className="company rpg-window">
+                    <header>
+                        <h3>{company}</h3>
+                        <p><Calendar size={18} /> {period}</p>
+                        <p><MapPin size={18} /> {location}</p>
+                    </header>
+                    <div className="roles">
+                        {roles.map((role, i) => (
+                            <section key={role.title} className="role">
+                                <span className="role-level">LV {level--}</span>
+                                <h4>{role.title}</h4>
+                                {roles.length > 1 && (
+                                    <p className="role-period">
+                                        {role.period}
+                                        {i < roles.length - 1 && <span className="role-promotion">★ Promoted</span>}
+                                    </p>
+                                )}
+                                <ul>
+                                    {role.achievements.map(text => <li key={text} dangerouslySetInnerHTML={{ __html: text }} />)}
+                                </ul>
+                                <div className="tags">{role.tags.map(tag => <span key={tag} className="tag">{tag}</span>)}</div>
+                            </section>
+                        ))}
+                    </div>
+                </article>
+            ))}
         </section>
     );
 };

@@ -96,14 +96,6 @@ export const AudioProvider = ({ children }) => {
                 osc.start(now);
                 osc.stop(now + 0.8);
                 break;
-            case 'achievement':
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(800, now);
-                gainNode.gain.setValueAtTime(0.02, now);
-                gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-                osc.start(now);
-                osc.stop(now + 0.05);
-                break;
             default:
                 break;
         }
@@ -149,7 +141,7 @@ export const AudioProvider = ({ children }) => {
     }, [isMuted]);
 
     return (
-        <AudioContext.Provider value={{ isMuted, setIsMuted, toggleMute, playSfx, initAudio }}>
+        <AudioContext.Provider value={{ isMuted, toggleMute, playSfx }}>
             {children}
         </AudioContext.Provider>
     );
