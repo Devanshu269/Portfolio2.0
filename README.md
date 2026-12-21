@@ -17,7 +17,7 @@ Welcome to **Portfolio 2.0**, an interactive personal website built like a 16-bi
 - **8-Bit Boss Fight Contact Form:** Face off against the Recruiter Boss in a classic turn-based JRPG battle UI at the bottom of the page.
 - **Interactive Custom Cursor:** A pixel arrow that turns into a tapping hand over anything clickable.
 - **Rooftop at Night:** Every page sits in front of the same pixel city, with twinkling stars and windows that switch on and off.
-- **DevBit:** A chat that answers questions about Devanshu.
+- **Jacki:** A chat that answers questions about Devanshu.
 
 ## 🎒 INVENTORY (TECH STACK)
 - **Engine:** React 19 + Vite

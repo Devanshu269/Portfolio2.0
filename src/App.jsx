@@ -33,7 +33,7 @@ const HOME_TITLE = '► Devanshu Shekhar | Full Stack Developer';
 
 const GREETING = {
   from: 'bot',
-  text: "Hey! I'm DevBit, Devanshu's sidekick. Ask me about his work, projects or skills.",
+  text: "Hey! I'm Jacki, Devanshu's sidekick. Ask me about his work, projects or skills.",
 };
 
 const subscribeToHash = (onChange) => {

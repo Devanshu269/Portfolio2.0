@@ -1,5 +1,5 @@
 import AskForm from '../AskMe/AskForm';
-import DevBit from '../AskMe/DevBit';
+import Dog from '../AskMe/Dog';
 import PlayerSprite from '../PlayerSprite/PlayerSprite';
 import SocialLinks from '../GameMenu/SocialLinks';
 import ClassPicker from '../GameMenu/ClassPicker';
@@ -33,14 +33,14 @@ const Hero = ({ ask }) => (
 
         <div className="hero-player">
             <PlayerSprite className="hero-sprite" />
-            <p className="hero-bubble rpg-window">Welcome to my rooftop! I'm Devanshu. Have a look around, or ask my cat anything.</p>
+            <p className="hero-bubble rpg-window">Welcome to my rooftop! I'm Devanshu. Have a look around, or ask my dog anything.</p>
             <ClassPicker />
         </div>
 
         <div className="hero-ask">
-            <a href="#ask" className="hero-devbit">
-                <DevBit />
-                Want to know more? Ask DevBit.
+            <a href="#ask" className="hero-dog">
+                <Dog />
+                Want to know more? Ask Jacki.
             </a>
             <AskForm ask={ask} />
         </div>

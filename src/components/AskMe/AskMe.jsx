@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import AskForm from './AskForm';
-import DevBit from './DevBit';
+import Dog from './Dog';
 import { TOPICS } from './answers';
 
 const AskMe = ({ messages, ask }) => {
@@ -18,9 +18,9 @@ const AskMe = ({ messages, ask }) => {
     return (
         <section className="ask-chat" aria-label="Ask about me">
             <header className="ask-header">
-                <DevBit className="ask-face" />
+                <Dog className="ask-face" />
                 <div>
-                    <h2>DevBit</h2>
+                    <h2>Jacki</h2>
                     <p>Ask me anything about Devanshu</p>
                 </div>
             </header>

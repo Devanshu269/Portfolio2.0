@@ -53,8 +53,6 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 2px 20px;
-    padding: 2px 16px;
-    background: var(--card);
 }
 
 .hero-links > a:not(.btn) {
@@ -63,6 +61,7 @@
     align-items: center;
     font-size: 1.6rem;
     color: var(--cream);
+    text-shadow: 2px 2px 0 var(--ink);
     text-decoration: underline;
     text-underline-offset: 5px;
 }
@@ -137,7 +136,7 @@
     border-top: 4px solid var(--line);
 }
 
-.hero-devbit {
+.hero-dog {
     flex: none;
     display: flex;
     align-items: center;
@@ -146,16 +145,16 @@
     color: var(--cream);
 }
 
-.hero-devbit svg {
+.hero-dog svg {
     width: 56px;
     height: 56px;
 }
 
-.hero-devbit:hover {
+.hero-dog:hover {
     color: var(--primary-alt);
 }
 
-.hero-devbit:hover svg {
+.hero-dog:hover svg {
     animation: bounce 0.6s steps(1) infinite;
 }
 
@@ -233,12 +232,12 @@
         padding: 0 20px;
     }
 
-    .hero-devbit {
+    .hero-dog {
         gap: 10px;
         font-size: 1.4rem;
     }
 
-    .hero-devbit svg {
+    .hero-dog svg {
         width: 40px;
         height: 40px;
     }
@@ -252,7 +251,6 @@
 @media (max-width: 600px) {
     .hero-links {
         gap: 2px 16px;
-        padding: 2px 0;
     }
 
     .hero-links > a:not(.btn) {
